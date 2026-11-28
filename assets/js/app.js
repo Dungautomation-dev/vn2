@@ -75,10 +75,18 @@
     reset();
   });
 
-  // Collapsible Groups (.qUO6Ue)
+  // Collapsible Groups (.qUO6Ue) — clean single chevron that points down when collapsed, up when expanded
   document.querySelectorAll('.qUO6Ue').forEach(function (group) {
     var header = group.querySelector(':scope > .oKdM2c:first-child');
     if (!header) return;
+    // Remove Google Sites duplicate Expand/Collapse buttons and inject 1 clean chevron
+    header.querySelectorAll('[role="button"][aria-expanded]').forEach(function (b) { b.remove(); });
+    var arrow = document.createElement('span');
+    arrow.className = 'acc-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    header.appendChild(arrow);
+
     header.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('a')) return;
       group.classList.toggle('vhaaFf');
@@ -93,15 +101,24 @@
     }
   });
 
-  // Auto-build Table of Contents
+  // Auto-build Table of Contents across all visible article cards (skip hidden tabs, collapsed accordions, and card-grid titles)
   var tocList = document.getElementById('toc-list');
-  var article = document.querySelector('.article-card');
-  if (tocList && article) {
-    var headings = article.querySelectorAll('h1, h2, h3');
+  var mainEl = document.querySelector('main');
+  if (tocList && mainEl) {
+    var headings = mainEl.querySelectorAll('.article-card h1, .article-card h2, .article-card h3');
+    var seen = new Set();
     var count = 0;
     headings.forEach(function (h, i) {
+      if (h.closest('.calc-panel:not(.active)')) return;
+      if (h.closest('.card-grid') || h.closest('.brand-tools-grid')) return;
+      var qParent = h.closest('.qUO6Ue');
+      if (qParent && qParent.classList.contains('vhaaFf')) {
+        var firstCol = qParent.querySelector(':scope > .oKdM2c:first-child');
+        if (!firstCol || !firstCol.contains(h)) return;
+      }
       var text = (h.textContent || '').replace(/\s+/g, ' ').trim();
-      if (!text || text.length < 2 || text.length > 90) return;
+      if (!text || text.length < 2 || text.length > 90 || seen.has(text)) return;
+      seen.add(text);
       if (!h.id) h.id = 'sec-' + i;
       var li = document.createElement('li');
       var a = document.createElement('a');

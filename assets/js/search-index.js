@@ -3,7 +3,7 @@ window.VN2_SEARCH_INDEX = [
     "title": "Dũng Automation — Kỹ Sư Điện, Tự Động Hóa & Phần Mềm CAD",
     "category": "Trang chủ",
     "url": "",
-    "keywords": "Giới thiệu ❇️ Thiết kế , Sản xuất , Thi công ✊ ✴️ Sản xuất Tủ Bảng Điện ✴️ Sản xuất Trạm Kiosk ✴️ Sản xuất Thang Máng Cáp See More → Diễn đàn ❇️ Chăm hay không bằng 💪 quen ✴️ Giao lưu, học hỏi, chia sẻ kiến thức ✴️ Tiếp sức theo đuổi đam mê ✴️ Rèn luyện kỹ năng, nâng cao tư duy Go To The Blog → Tải xuống ngay!!! ❇️ Công cụ thiết kế chuyên nghiệp ✍️ ✴️ Dũng Lê Tools ✴️ AutoCAD Tools ✴️ Excel Tools"
+    "keywords": "Nhận xét của khách hàng Tủ điện siêu chất lượng 😍 😍 😍 @Mr Cường Tàu đã gửi Feedback Đồng thanh cái chắc chắn 😋 😋😋 @Mr Huy GPT đã gửi Feedback Câu hỏi thường gặp ? Tại sao phải dùng khởi động sao tam giác ? ✅ 1. Giảm dòng khởi động Khi khởi động trực tiếp, động cơ có thể hút dòng gấp 6–8 lần dòng định mức → gây sụt áp, ảnh hưởng đến thiết bị khác. Với khởi động sao – tam giác, động cơ khởi độ"
   },
   {
     "title": "Dũng Lê Tools",
