@@ -497,11 +497,12 @@ img { max-width: 100%; height: auto; }
 }
 
 /* Harmonized Legacy Content */
-.legacy-content section.yaqOZd { padding: 8px 0 !important; margin: 0 !important; background: transparent !important; display: block !important; }
+.legacy-content section.yaqOZd { padding: 8px 0 !important; margin: 0 !important; background: transparent !important; display: block !important; position: relative; }
+.legacy-content .IFuOkc { display: none !important; }
 .legacy-content .mYVXT, .legacy-content .LS81yb, .legacy-content .oKdM2c, .legacy-content .jXK9ad, .legacy-content .JNdkSc, .legacy-content .tyJCtd {
   display: block !important; width: 100% !important; max-width: 100% !important; padding-left: 0 !important; padding-right: 0 !important;
 }
-.legacy-content .LS81yb { display: flex !important; flex-wrap: wrap !important; gap: 18px !important; }
+.legacy-content .LS81yb { display: flex !important; flex-wrap: wrap !important; gap: 18px !important; align-items: stretch !important; }
 .legacy-content .hJDwNd-AhqUyc-ibL1re { flex: 1 1 280px; }
 .legacy-content .hJDwNd-AhqUyc-c5RTEf { flex: 1 1 320px; }
 .legacy-content .hJDwNd-AhqUyc-II5mzb { flex: 1 1 100%; }
@@ -523,6 +524,26 @@ img { max-width: 100%; height: auto; }
   cursor: zoom-in;
 }
 
+/* YouTube 16:9 Embeds */
+.legacy-content .WIdY2d {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  overflow: hidden !important;
+  border-radius: var(--radius-md);
+  background: #09090B;
+}
+.legacy-content .WIdY2d > [jsname="WXxXjd"] {
+  display: none !important;
+}
+.legacy-content .WIdY2d > iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+}
+
 /* Collapsible Accordions (.qUO6Ue) */
 .legacy-content .qUO6Ue {
   border: 1px solid var(--color-border);
@@ -538,17 +559,20 @@ img { max-width: 100%; height: auto; }
   align-items: center;
   justify-content: space-between;
 }
-.legacy-content .vhaaFf .oKdM2c { display: none; }
-.legacy-content .vhaaFf .oKdM2c:first-child { display: flex !important; }
+.legacy-content .qUO6Ue.vhaaFf > .oKdM2c:not(:first-child) {
+  display: none !important;
+}
 .legacy-content .qUO6Ue:not(.vhaaFf) > .oKdM2c:first-child {
   padding-bottom: 10px;
   margin-bottom: 10px;
   border-bottom: 1px solid var(--color-border) !important;
 }
-.legacy-content .qUO6Ue > .oKdM2c:first-child svg { transition: transform 0.2s ease; }
-.legacy-content .qUO6Ue:not(.vhaaFf) > .oKdM2c:first-child svg { transform: rotate(180deg); }
+.legacy-content .qUO6Ue.vhaaFf [aria-label^="Collapse"],
+.legacy-content .qUO6Ue:not(.vhaaFf) [aria-label^="Expand"] {
+  display: none !important;
+}
 .legacy-content .CjVfdc { display: flex; align-items: center; justify-content: space-between; width: 100%; }
-.legacy-content .PPhIP, .legacy-content .U26fgb { display: none; }
+.legacy-content .PPhIP, .legacy-content .U26fgb { display: none !important; }
 .legacy-content iframe { width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--color-border); }
 
 /* Calculators & Tables */

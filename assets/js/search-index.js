@@ -69,7 +69,7 @@ window.VN2_SEARCH_INDEX = [
     "title": "Tài liệu Điện Công Nghiệp",
     "category": "Tài liệu",
     "url": "industrial-electricity/documents/",
-    "keywords": "Tài liệu sưu tầm Catalog ACB hãng Schneider Download tại đây Catalog ACB hãng ABB Download tại đây Catalog ACB hãng LS Download tại đây Catalog ACB hãng Hyundai Download tại đây Catalog ACB hãng Chint Download tại đây"
+    "keywords": "Tài liệu sưu tầm Catalog ACB hãng Schneider Đang cập nhật tại đây Catalog ACB hãng ABB Đang cập nhật tại đây Catalog ACB hãng LS Đang cập nhật tại đây Catalog ACB hãng Hyundai Đang cập nhật tại đây Catalog ACB hãng Chint Đang cập nhật tại đây"
   },
   {
     "title": "Tự Động Hóa Công Nghiệp",
@@ -105,7 +105,7 @@ window.VN2_SEARCH_INDEX = [
     "title": "Tài liệu Tự Động Hóa",
     "category": "Tài liệu",
     "url": "automation/documents/",
-    "keywords": "Tài liệu sưu tầm Sách lập trình PLC Siemens Download tại đây Sách lập trình PLC Mitsubishi Download tại đây Sách lập trình PLC Omron Download tại đây"
+    "keywords": "Tài liệu sưu tầm Sách lập trình PLC Siemens Đang cập nhật tại đây Sách lập trình PLC Mitsubishi Đang cập nhật tại đây Sách lập trình PLC Omron Đang cập nhật tại đây"
   },
   {
     "title": "Hệ Thống Nhúng",
@@ -129,7 +129,7 @@ window.VN2_SEARCH_INDEX = [
     "title": "Tài liệu Hệ Thống Nhúng",
     "category": "Tài liệu",
     "url": "embedded-systems/documents/",
-    "keywords": "Tài liệu sưu tầm Datasheet ESP8266 Download tại đây Datasheet ESP 32 Download tại đây Datasheet STM32C8T6 Download tại đây"
+    "keywords": "Tài liệu sưu tầm Datasheet ESP8266 Đang cập nhật tại đây Datasheet ESP 32 Đang cập nhật tại đây Datasheet STM32C8T6 Đang cập nhật tại đây"
   },
   {
     "title": "Happy Birthday",
