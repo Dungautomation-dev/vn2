@@ -68,9 +68,22 @@ img { max-width: 100%; height: auto; }
   flex-wrap: wrap;
   gap: 10px;
 }
-.top-bar-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-.top-bar a { color: #E4E4E7; }
+.top-bar-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.top-bar a { color: #E4E4E7; display: inline-flex; align-items: center; gap: 5px; }
 .top-bar a:hover { color: #FFFFFF; text-decoration: underline; }
+.top-bar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+  color: #E4E4E7;
+  transition: background var(--transition), color var(--transition);
+}
+.top-bar-icon:hover { background: rgba(255,255,255,0.18); color: #FFFFFF; text-decoration: none !important; }
+.top-bar-icon svg { width: 14px; height: 14px; }
 
 /* Sticky Light Header */
 .site-header {

@@ -11,6 +11,58 @@
     });
   });
 
+  // 0. Native Motor Selection Tool (3-phase, 1-phase & Star-Delta)
+  function roundCable(i) {
+    var sizes = [2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240];
+    for (var k = 0; k < sizes.length; k++) {
+      if (i <= sizes[k]) return sizes[k];
+    }
+    return '>240';
+  }
+
+  window.calcMotor = function () {
+    var p3 = parseFloat(document.getElementById('m-p3').value) || 0;
+    var u3 = parseFloat(document.getElementById('m-u3').value) || 380;
+    var cos3 = parseFloat(document.getElementById('m-cos3').value) || 0.8;
+    var eff3 = (parseFloat(document.getElementById('m-eff3').value) || 90) / 100;
+    var idm3 = (p3 * 1000) / (1.732 * u3 * cos3 * eff3);
+
+    document.getElementById('m-idm3').textContent = idm3.toFixed(2);
+    document.getElementById('m-ct3').textContent = (idm3 * 1.5).toFixed(1);
+    document.getElementById('m-rln3').textContent = (idm3 * 1.1).toFixed(1);
+    document.getElementById('m-wire3').textContent = roundCable(idm3 / 6);
+
+    var p1 = parseFloat(document.getElementById('m-p1').value) || 0;
+    var u1 = parseFloat(document.getElementById('m-u1').value) || 220;
+    var cos1 = parseFloat(document.getElementById('m-cos1').value) || 0.9;
+    var eff1 = (parseFloat(document.getElementById('m-eff1').value) || 95) / 100;
+    var idm1 = (p1 * 1000) / (u1 * cos1 * eff1);
+
+    document.getElementById('m-idm1').textContent = idm1.toFixed(2);
+    document.getElementById('m-ct1').textContent = (idm1 * 1.5).toFixed(1);
+    document.getElementById('m-rln1').textContent = (idm1 * 1.1).toFixed(1);
+    document.getElementById('m-wire1').textContent = roundCable(idm1 / 6);
+  };
+
+  window.calcStarDelta = function () {
+    var idm = parseFloat(document.getElementById('m-idm3').textContent);
+    if (!idm) {
+      window.calcMotor();
+      idm = parseFloat(document.getElementById('m-idm3').textContent);
+    }
+    var main = idm;
+    var delta = idm;
+    var star = idm * 0.58;
+    var rlnMin = 1.1 * idm / 2;
+    var rlnMax = 1.3 * idm / 2;
+    document.getElementById('sd-idm').textContent = idm.toFixed(2);
+    document.getElementById('sd-main').textContent = main.toFixed(1) + ' A';
+    document.getElementById('sd-delta').textContent = delta.toFixed(1) + ' A';
+    document.getElementById('sd-star').textContent = star.toFixed(1) + ' A';
+    document.getElementById('sd-rln').textContent = rlnMin.toFixed(1) + ' → ' + rlnMax.toFixed(1) + ' A';
+    document.getElementById('sd-panel').style.display = 'block';
+  };
+
   // 1. Cable Sizing & Voltage Drop
   window.calcCable = function () {
     var phase = document.getElementById('c-phase').value;
