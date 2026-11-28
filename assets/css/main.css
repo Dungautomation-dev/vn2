@@ -754,6 +754,8 @@ img { max-width: 100%; height: auto; }
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 10px;
+  margin: 0 auto !important;
+  text-align: center;
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 .legacy-content .t3iYD:hover {

@@ -105,16 +105,19 @@
   var tocList = document.getElementById('toc-list');
   var mainEl = document.querySelector('main');
   if (tocList && mainEl) {
-    var headings = mainEl.querySelectorAll('.article-card h1, .article-card h2, .article-card h3');
+    // Also include accordion headers (.qUO6Ue > .oKdM2c:first-child) that use <p> instead of <h1>/<h2>
+    var headings = mainEl.querySelectorAll('.article-card h1, .article-card h2, .article-card h3, .qUO6Ue > .oKdM2c:first-child p.zfr3Q:first-of-type');
     var seen = new Set();
     var count = 0;
     headings.forEach(function (h, i) {
       if (h.closest('.calc-panel:not(.active)')) return;
       if (h.closest('.card-grid') || h.closest('.brand-tools-grid')) return;
       var qParent = h.closest('.qUO6Ue');
-      if (qParent && qParent.classList.contains('vhaaFf')) {
+      if (qParent) {
         var firstCol = qParent.querySelector(':scope > .oKdM2c:first-child');
         if (!firstCol || !firstCol.contains(h)) return;
+        // If this accordion header already has an h1/h2/h3, skip its <p>
+        if (h.tagName === 'P' && firstCol.querySelector('h1, h2, h3')) return;
       }
       var text = (h.textContent || '').replace(/\s+/g, ' ').trim();
       if (!text || text.length < 2 || text.length > 90 || seen.has(text)) return;
