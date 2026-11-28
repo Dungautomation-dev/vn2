@@ -834,6 +834,7 @@ img { max-width: 100%; height: auto; }
 .badge { white-space: nowrap; }
 .doc-table td:first-child, .doc-table th { white-space: nowrap; }
 .doc-table td:nth-child(2) { white-space: normal; }
+.motor-table th, .motor-table td { padding: 8px 6px; font-size: 13px; text-align: center; }
 .legacy-content .CjVfdc { display: block; width: 100%; }
 .legacy-content .PPhIP, .legacy-content .U26fgb.LRAOtb { display: none !important; }
 .legacy-content .U26fgb.QmpIrf { display: inline-block !important; }

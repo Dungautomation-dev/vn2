@@ -43,6 +43,25 @@
     document.getElementById('m-wire1').textContent = roundCable(idm1 / 6);
   };
 
+  window.calcStarDelta = function () {
+    var idm = parseFloat(document.getElementById('m-idm3').textContent);
+    if (!idm) {
+      window.calcMotor();
+      idm = parseFloat(document.getElementById('m-idm3').textContent);
+    }
+    var main = idm;
+    var delta = idm;
+    var star = idm * 0.58;
+    var rlnMin = 1.1 * idm / 2;
+    var rlnMax = 1.3 * idm / 2;
+    document.getElementById('sd-idm').textContent = idm.toFixed(2);
+    document.getElementById('sd-main').textContent = main.toFixed(1) + ' A';
+    document.getElementById('sd-delta').textContent = delta.toFixed(1) + ' A';
+    document.getElementById('sd-star').textContent = star.toFixed(1) + ' A';
+    document.getElementById('sd-rln').textContent = rlnMin.toFixed(1) + ' → ' + rlnMax.toFixed(1) + ' A';
+    document.getElementById('sd-panel').style.display = 'block';
+  };
+
   // 2. Basic Electrical & Analog Scaling (inspired by thietketudien.vn/cong-cu#co-ban)
   window.calcBasicElec = function () {
     var phase = document.getElementById('be-phase').value;
