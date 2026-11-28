@@ -8,14 +8,14 @@
   <link rel="icon" href="./assets/images/9c1b2f9d12dc.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/main.css">
 </head>
 <body data-root="./">
   
   <div class="top-bar">
     <div class="top-bar-inner">
-      <div>⚡ Dũng Automation — Kỹ sư Điện Công Nghiệp, Tự Động Hóa & Phần Mềm CAD</div>
+      <div>Dũng Automation — Kỹ sư Điện Công Nghiệp, Tự Động Hóa &amp; Phần Mềm CAD</div>
       <div class="top-bar-links">
         <a href="https://zalo.me/0398732177" target="_blank">Zalo: 0398.732.177</a>
         <a href="mailto:dungautomation@gmail.com">dungautomation@gmail.com</a>
@@ -27,12 +27,12 @@
   <header class="site-header">
     <div class="nav-inner">
       <a class="brand" href="./">
-        <img src="./assets/images/9c1b2f9d12dc.png" alt="Dũng Automation" onerror="this.style.display='none'">
+        <span class="brand-mark">DA</span>
         <span>Dũng Automation</span>
       </a>
       <ul class="nav-menu" id="nav-menu">
         <li class="nav-item active">
-          <a class="nav-link" href="./home/">Trang chủ ▾</a>
+          <a class="nav-link" href="./home/">Trang chủ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
           <ul class="nav-dropdown">
             <li><a href="./home/dung-le-tools/">Dũng Lê Tools</a></li>
             <li><a href="./home/calculation-tools/">Công cụ tính toán</a></li>
@@ -44,7 +44,7 @@
           <a class="nav-link" href="./projects/">Dự án</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="./industrial-electricity/">Điện công nghiệp ▾</a>
+          <a class="nav-link" href="./industrial-electricity/">Điện công nghiệp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
           <ul class="nav-dropdown">
             <li><a href="./industrial-electricity/low-voltage/">Hạ thế (LV)</a></li>
             <li><a href="./industrial-electricity/medium-voltage/">Trung thế (MV)</a></li>
@@ -53,7 +53,7 @@
           </ul>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="./automation/">Tự động hoá ▾</a>
+          <a class="nav-link" href="./automation/">Tự động hoá <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
           <ul class="nav-dropdown">
             <li><a href="./automation/plc/">PLC</a></li>
             <li><a href="./automation/hmi/">HMI</a></li>
@@ -63,7 +63,7 @@
           </ul>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="./embedded-systems/">Hệ thống nhúng ▾</a>
+          <a class="nav-link" href="./embedded-systems/">Hệ thống nhúng <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
           <ul class="nav-dropdown">
             <li><a href="./embedded-systems/internet-of-things/">Internet of Things</a></li>
             <li><a href="./embedded-systems/microcontrollers/">Vi điều khiển</a></li>
@@ -72,8 +72,8 @@
         </li>
       </ul>
       <div class="nav-actions">
-        <button class="icon-btn" id="open-search-btn" title="Tìm kiếm (Ctrl+K)">🔍 Tìm kiếm</button>
-        <button class="icon-btn mobile-toggle" id="mobile-menu-btn" aria-label="Menu">☰</button>
+        <button class="icon-btn" id="open-search-btn" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Tìm kiếm</span><span class="kbd-hint">Ctrl+K</span></button>
+        <button class="icon-btn mobile-toggle" id="mobile-menu-btn" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
       </div>
     </div>
   </header>
@@ -82,24 +82,24 @@
     <div class="container">
       <div class="home-hero-grid">
         <div>
-          <div class="hero-badge">⚡ Industrial Electricity • Automation • CAD Software</div>
-          <h1>Dũng Automation — Giải Pháp Kỹ Thuật & Tự Động Hóa Thực Chiến</h1>
-          <p>Kho kiến thức chuyên sâu về Điện Công Nghiệp, Lập trình PLC/HMI/SCADA, Hệ thống Nhúng IoT và các bộ công cụ tự động hóa bản vẽ (C# WPF / AutoCAD Plugin) do Kỹ sư Lê Đức Dũng xây dựng.</p>
+          <div class="hero-eyebrow">Industrial Electricity &bull; Automation &bull; CAD</div>
+          <h1>Dũng Automation — Kỹ Thuật Điện &amp; Tự Động Hóa Thực Chiến</h1>
+          <p>Nền tảng chia sẻ kiến thức chuyên sâu về Điện Công Nghiệp, lập trình PLC/HMI/SCADA, Hệ thống Nhúng IoT và các bộ công cụ tự động hóa bản vẽ (C# WPF / AutoCAD Plugin) do Kỹ sư Lê Đức Dũng phát triển.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="./projects/">🚀 Xem Dự án & Năng lực</a>
-            <a class="btn btn-outline" href="./home/calculation-tools/">🧮 Công cụ Tính toán</a>
-            <a class="btn btn-outline" href="https://zalo.me/0398732177" target="_blank">💬 Liên hệ Zalo</a>
+            <a class="btn btn-primary" href="./projects/">Xem Dự án &amp; Năng lực</a>
+            <a class="btn btn-accent" href="./home/calculation-tools/">Công cụ Tính toán</a>
+            <a class="btn btn-outline" href="https://zalo.me/0398732177" target="_blank">Liên hệ Zalo</a>
           </div>
           <div class="hero-stats">
             <div><div class="stat-val">23+</div><div class="stat-lbl">Chuyên mục kỹ thuật</div></div>
-            <div><div class="stat-val">5-in-1</div><div class="stat-lbl">Bộ tính toán online</div></div>
+            <div><div class="stat-val">5-in-1</div><div class="stat-lbl">Bộ tính toán trực tuyến</div></div>
             <div><div class="stat-val">100%</div><div class="stat-lbl">Tài nguyên chia sẻ mở</div></div>
           </div>
         </div>
         <div class="hero-carousel">
           <div class="carousel-slide active" style="background-image:url('assets/images/1996aa7aea58.png')"></div><div class="carousel-slide" style="background-image:url('assets/images/0e51334686f0.png')"></div><div class="carousel-slide" style="background-image:url('assets/images/d5ef00680d5d.png')"></div><div class="carousel-slide" style="background-image:url('assets/images/d248f5468bf2.jpg')"></div><div class="carousel-slide" style="background-image:url('assets/images/ddb60385c21a.jpg')"></div>
-          <button class="carousel-btn prev" aria-label="Previous">‹</button>
-          <button class="carousel-btn next" aria-label="Next">›</button>
+          <button class="carousel-btn prev" aria-label="Ảnh trước">&lsaquo;</button>
+          <button class="carousel-btn next" aria-label="Ảnh tiếp theo">&rsaquo;</button>
           <div class="carousel-dots"><button class="carousel-dot active" aria-label="Slide 1"></button><button class="carousel-dot" aria-label="Slide 2"></button><button class="carousel-dot" aria-label="Slide 3"></button><button class="carousel-dot" aria-label="Slide 4"></button><button class="carousel-dot" aria-label="Slide 5"></button></div>
         </div>
       </div>
@@ -108,11 +108,18 @@
 
   <section class="section-pad">
     <div class="container">
-      <h2 class="section-title">Lĩnh Vực Chuyên Môn Cốt Lõi</h2>
-      <p class="section-sub">Cấu trúc hệ thống rõ ràng, kết hợp kinh nghiệm thiết kế tủ bảng điện thực tế và phát triển phần mềm kỹ thuật.</p>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Lĩnh Vực Chuyên Môn</h2>
+          <p class="section-sub">Cấu trúc hệ thống rõ ràng, kết hợp kinh nghiệm thiết kế tủ bảng điện thực tế và phát triển phần mềm kỹ thuật.</p>
+        </div>
+      </div>
       <div class="card-grid">
         <div class="card">
-          <div class="card-icon">⚡</div>
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <span class="card-num">01</span>
+          </div>
           <h3>Điện Công Nghiệp</h3>
           <p>Thiết kế tủ điện phân phối MSB, ATS, tủ bù, trạm biến áp và hệ thống lưới Hạ / Trung / Cao thế.</p>
           <div class="card-links">
@@ -123,7 +130,10 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-icon">🤖</div>
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg></div>
+            <span class="card-num">02</span>
+          </div>
           <h3>Tự Động Hóa</h3>
           <p>Lập trình PLC (Siemens, Mitsubishi), thiết kế HMI, SCADA giám sát và mạng truyền thông công nghiệp.</p>
           <div class="card-links">
@@ -134,8 +144,11 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-icon">🔌</div>
-          <h3>Hệ Thống Nhúng & IoT</h3>
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+            <span class="card-num">03</span>
+          </div>
+          <h3>Hệ Thống Nhúng &amp; IoT</h3>
           <p>Nghiên cứu vi điều khiển ESP32, STM32, Arduino và giải pháp thu thập dữ liệu cảm biến IoT.</p>
           <div class="card-links">
             <a class="tag-link" href="./embedded-systems/internet-of-things/">IoT</a>
@@ -144,8 +157,11 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-icon">🛠️</div>
-          <h3>Phần Mềm & CAD Tools</h3>
+          <div class="card-top">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+            <span class="card-num">04</span>
+          </div>
+          <h3>Phần Mềm &amp; CAD Tools</h3>
           <p>Bộ công cụ Dũng Lê Tools, AutoCAD Plugin (DLPrint), AutoLISP, Excel Add-in và bộ tính toán điện online.</p>
           <div class="card-links">
             <a class="tag-link" href="./home/dung-le-tools/">Dũng Lê Tools</a>
