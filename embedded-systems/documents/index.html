@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài liệu Hệ Thống Nhúng</title>
+  <meta name="description" content="Datasheet, sơ đồ chân Pinout và mã nguồn IoT/ESP32 tham khảo.">
+  <link rel="icon" href="../../assets/images/9c1b2f9d12dc.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body data-root="../../">
+  
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div>⚡ Dũng Automation — Kỹ sư Điện Công Nghiệp, Tự Động Hóa & Phần Mềm CAD</div>
+      <div class="top-bar-links">
+        <a href="https://zalo.me/0398732177" target="_blank">Zalo: 0398.732.177</a>
+        <a href="mailto:dungautomation@gmail.com">dungautomation@gmail.com</a>
+        <a href="https://github.com/Dungautomation-dev" target="_blank">GitHub</a>
+        <a href="https://www.tiktok.com/@dungautomation.com" target="_blank">TikTok</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../../">
+        <img src="../../assets/images/9c1b2f9d12dc.png" alt="Dũng Automation" onerror="this.style.display='none'">
+        <span>Dũng Automation</span>
+      </a>
+      <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item">
+          <a class="nav-link" href="../../home/">Trang chủ ▾</a>
+          <ul class="nav-dropdown">
+            <li><a href="../../home/dung-le-tools/">Dũng Lê Tools</a></li>
+            <li><a href="../../home/calculation-tools/">Công cụ tính toán</a></li>
+            <li><a href="../../home/lisp-collection/">Lisp Sưu Tầm</a></li>
+            <li><a href="../../home/software/">Phần mềm</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="../../projects/">Dự án</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="../../industrial-electricity/">Điện công nghiệp ▾</a>
+          <ul class="nav-dropdown">
+            <li><a href="../../industrial-electricity/low-voltage/">Hạ thế (LV)</a></li>
+            <li><a href="../../industrial-electricity/medium-voltage/">Trung thế (MV)</a></li>
+            <li><a href="../../industrial-electricity/high-voltage/">Cao thế (HV)</a></li>
+            <li><a href="../../industrial-electricity/documents/">Tài liệu</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="../../automation/">Tự động hoá ▾</a>
+          <ul class="nav-dropdown">
+            <li><a href="../../automation/plc/">PLC</a></li>
+            <li><a href="../../automation/hmi/">HMI</a></li>
+            <li><a href="../../automation/scada/">SCADA</a></li>
+            <li><a href="../../automation/communication/">Truyền thông</a></li>
+            <li><a href="../../automation/documents/">Tài liệu</a></li>
+          </ul>
+        </li>
+        <li class="nav-item active">
+          <a class="nav-link" href="../../embedded-systems/">Hệ thống nhúng ▾</a>
+          <ul class="nav-dropdown">
+            <li><a href="../../embedded-systems/internet-of-things/">Internet of Things</a></li>
+            <li><a href="../../embedded-systems/microcontrollers/">Vi điều khiển</a></li>
+            <li><a href="../../embedded-systems/documents/">Tài liệu</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="open-search-btn" title="Tìm kiếm (Ctrl+K)">🔍 Tìm kiếm</button>
+        <button class="icon-btn mobile-toggle" id="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+  <main>
+      
+      <section class="page-hero">
+        <div class="container">
+          <div class="breadcrumb"><a href="../../">Trang chủ</a> <span>/</span> <span>Tài liệu</span> <span>/</span> <span>Tài liệu Hệ Thống Nhúng</span></div>
+          <h1>Tài liệu Hệ Thống Nhúng</h1>
+          <p class="subtitle">Datasheet, sơ đồ chân Pinout và mã nguồn IoT/ESP32 tham khảo.</p>
+        </div>
+      </section>
+      <div class="container">
+        <div class="content-layout">
+          <div>
+  <div class="article-card" style="margin-bottom:24px;">
+    <h2 style="margin-top:0;color:var(--bg-navy);">Thư viện Tài liệu & Tiêu chuẩn Kỹ thuật</h2>
+    <div class="filter-bar">
+      <input type="text" id="doc-filter-input" placeholder="Lọc nhanh theo tên tài liệu, chuẩn TCVN/IEC, hãng...">
+    </div>
+    <div class="doc-table-wrap">
+      <table class="doc-table">
+        <thead><tr><th>Tài liệu / Tiêu chuẩn</th><th>Mô tả nội dung</th><th>Nhóm</th><th>Định dạng</th></tr></thead>
+        <tbody>
+    <tr>
+      <td><strong>ESP32 / ESP32-S3 Pinout & Datasheet</strong></td>
+      <td>Sơ đồ chân GPIO, ADC, PWM, SPI, I2C, UART và lưu ý cấp nguồn</td>
+      <td><span class="badge">Espressif</span></td>
+      <td><span class="badge badge-amber">PDF</span></td>
+    </tr>
+    <tr>
+      <td><strong>STM32F103C8T6 Reference Manual</strong></td>
+      <td>Cấu hình Timer, Ngắt ngoài, DMA và ngoại vi ARM Cortex-M3</td>
+      <td><span class="badge">ST</span></td>
+      <td><span class="badge badge-amber">PDF</span></td>
+    </tr>
+    <tr>
+      <td><strong>ESP32 Edge AI & IoT Firmware</strong></td>
+      <td>Mã nguồn mẫu kết nối cảm biến, MQTT và AI nhúng trên ESP32</td>
+      <td><span class="badge">GitHub</span></td>
+      <td><span class="badge badge-amber">REPO</span></td>
+    </tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="article-card legacy-content"><section id="h.ab00143baaecaba_24" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-uQSCkd Ft7HRd-AhqUyc-uQSCkd purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.ab00143baaecaba_21" class="hJDwNd-AhqUyc-uQSCkd Ft7HRd-AhqUyc-uQSCkd jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe" role="main" tabindex="0"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="j9e5Sc C9DxTc " style="font-family: Arial; font-weight: 700; vertical-align: baseline;">Tài liệu sưu tầm</span></p></div></div></div></div></div></div></div></div></div></section><section id="h.1a8b1533583fc67d_50" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-qWD73c Ft7HRd-AhqUyc-qWD73c purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.1a8b1533583fc67d_53" class="hJDwNd-AhqUyc-qWD73c Ft7HRd-AhqUyc-qWD73c jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style="margin-left: 0.0pt; padding-left: 0.0pt; text-indent: 0.0pt;"><span class="C9DxTc " style="font-family: Arial; font-weight: 400;">Datasheet ESP8266</span></p></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-qWD73c Ft7HRd-AhqUyc-qWD73c purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.1a8b1533583fc67d_56" class="hJDwNd-AhqUyc-qWD73c Ft7HRd-AhqUyc-qWD73c jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><a class="XqQF9c" href="http://aa" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-style: italic; font-variant: normal; text-decoration: underline;">Download</span></a><span class="C9DxTc " style="font-style: italic;"> tại đây</span></p></div></div></div></div></div></div></div></div></div></section><section id="h.42a1507e9498b570_81" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-qWD73c Ft7HRd-AhqUyc-qWD73c purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.42a1507e9498b570_84" class="hJDwNd-AhqUyc-qWD73c Ft7HRd-AhqUyc-qWD73c jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style="margin-left: 0.0pt; padding-left: 0.0pt; text-indent: 0.0pt;"><span class="C9DxTc " style="font-family: Arial; font-variant: normal; font-weight: 400;">Datasheet ESP</span><span class="C9DxTc " style="font-family: Arial; font-weight: 400;">32</span></p></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-qWD73c Ft7HRd-AhqUyc-qWD73c purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.42a1507e9498b570_87" class="hJDwNd-AhqUyc-qWD73c Ft7HRd-AhqUyc-qWD73c jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><a class="XqQF9c" href="http://aa" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-style: italic; font-variant: normal; text-decoration: underline;">Download</span></a><span class="C9DxTc " style="font-style: italic; font-variant: normal;"> tại đây</span></p></div></div></div></div></div></div></div></div></div></section><section id="h.42a1507e9498b570_88" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-qWD73c Ft7HRd-AhqUyc-qWD73c purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.42a1507e9498b570_91" class="hJDwNd-AhqUyc-qWD73c Ft7HRd-AhqUyc-qWD73c jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style="margin-left: 0.0pt; padding-left: 0.0pt; text-indent: 0.0pt;"><span class="C9DxTc " style="font-family: Arial; font-variant: normal; font-weight: 400;">Datasheet </span><span class="C9DxTc " style="font-family: Arial; font-weight: 400;">STM32C8T6</span></p></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-qWD73c Ft7HRd-AhqUyc-qWD73c purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.42a1507e9498b570_94" class="hJDwNd-AhqUyc-qWD73c Ft7HRd-AhqUyc-qWD73c jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><a class="XqQF9c" href="http://aa" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-style: italic; font-variant: normal; text-decoration: underline;">Download</span></a><span class="C9DxTc " style="font-style: italic; font-variant: normal;"> tại đây</span></p></div></div></div></div></div></div></div></div></div></section></div><div class="Xpil1b xgQ6eb"></div></div></div>
+          <aside class="toc-sidebar">
+            <div class="toc-title">Mục lục trang</div>
+            <ul class="toc-list" id="toc-list"></ul>
+          </aside>
+        </div>
+      </div></main>
+  
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Dũng Automation</h4>
+          <p style="font-size:0.88rem;color:#94a3b8;max-width:380px;">
+            Kỹ sư Điện Công Nghiệp, Tự Động Hóa & Phát Triển Phần Mềm (C# WPF / AutoCAD Plugin).
+            Chia sẻ kiến thức thực chiến, công cụ tính toán và tài nguyên kỹ thuật cho cộng đồng.
+          </p>
+        </div>
+        <div>
+          <h4>Chuyên mục chính</h4>
+          <ul>
+            <li><a href="../../industrial-electricity/">Điện Công Nghiệp (LV / MV / HV)</a></li>
+            <li><a href="../../automation/">Tự Động Hóa (PLC / HMI / SCADA)</a></li>
+            <li><a href="../../embedded-systems/">Hệ Thống Nhúng & IoT</a></li>
+            <li><a href="../../home/calculation-tools/">Công cụ Tính toán Kỹ thuật</a></li>
+            <li><a href="../../home/dung-le-tools/">Dũng Lê Tools & AutoLISP</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kết nối & Liên hệ</h4>
+          <ul>
+            <li><a href="https://zalo.me/0398732177" target="_blank">Zalo: 0398.732.177</a></li>
+            <li><a href="https://github.com/Dungautomation-dev" target="_blank">GitHub: Dungautomation-dev</a></li>
+            <li><a href="https://www.facebook.com/leducdung.2001" target="_blank">Facebook Cá Nhân</a></li>
+            <li><a href="https://dungautomation.blogspot.com/" target="_blank">Blogspot Kỹ Thuật</a></li>
+            <li><a href="mailto:dungautomation@gmail.com">dungautomation@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dũng Automation. All rights reserved.</span>
+        <span>Built for Speed, Clarity & Open Engineering Knowledge</span>
+      </div>
+    </div>
+  </footer>
+  <div class="modal-backdrop" id="search-backdrop">
+    <div class="search-modal">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="site-search-input" placeholder="Tìm bài viết, PLC, SCADA, Tủ điện, Tools, Tài liệu...">
+        <button class="icon-btn" id="close-search-btn" style="background:#f1f5f9;color:#334155;">ESC</button>
+      </div>
+      <div class="search-results" id="site-search-results"></div>
+    </div>
+  </div>
+  <div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt="Preview"></div>
+  <script src="../../assets/js/search-index.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  
+</body>
+</html>

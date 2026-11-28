@@ -1,0 +1,93 @@
+(function () {
+  // Calculator Tabs
+  document.querySelectorAll('.calc-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-tab');
+      document.querySelectorAll('.calc-tab').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('.calc-panel').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      var panel = document.getElementById(target);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+  // 1. Cable Sizing & Voltage Drop
+  window.calcCable = function () {
+    var phase = document.getElementById('c-phase').value;
+    var pKw = parseFloat(document.getElementById('c-power').value) || 0;
+    var len = parseFloat(document.getElementById('c-len').value) || 0;
+    var cosphi = parseFloat(document.getElementById('c-cos').value) || 0.85;
+    var u = phase === '3' ? 380 : 220;
+    var iLoad = phase === '3' ? (pKw * 1000) / (Math.sqrt(3) * u * cosphi) : (pKw * 1000) / (u * cosphi);
+    var sizes = [
+      { s: 1.5, iz: 16 }, { s: 2.5, iz: 22 }, { s: 4, iz: 30 }, { s: 6, iz: 39 },
+      { s: 10, iz: 54 }, { s: 16, iz: 72 }, { s: 25, iz: 95 }, { s: 35, iz: 118 },
+      { s: 50, iz: 145 }, { s: 70, iz: 185 }, { s: 95, iz: 225 }, { s: 120, iz: 260 },
+      { s: 150, iz: 300 }, { s: 185, iz: 345 }, { s: 240, iz: 405 }
+    ];
+    var rho = 0.0175;
+    var picked = sizes[sizes.length - 1];
+    for (var i = 0; i < sizes.length; i++) {
+      if (sizes[i].iz >= iLoad * 1.15) {
+        var du = phase === '3'
+          ? (Math.sqrt(3) * iLoad * len * rho * cosphi) / sizes[i].s
+          : (2 * iLoad * len * rho * cosphi) / sizes[i].s;
+        if ((du / u) * 100 <= 3.0) { picked = sizes[i]; break; }
+      }
+    }
+    var duFinal = phase === '3'
+      ? (Math.sqrt(3) * iLoad * len * rho * cosphi) / picked.s
+      : (2 * iLoad * len * rho * cosphi) / picked.s;
+    var pct = (duFinal / u) * 100;
+    document.getElementById('c-res').innerHTML =
+      '<strong>Dòng định mức (I):</strong> ' + iLoad.toFixed(2) + ' A<br>' +
+      '<strong>Tiết diện dây đồng (Cu/XLPE/PVC) đề xuất:</strong> ' + picked.s + ' mm² (Icp ≈ ' + picked.iz + ' A)<br>' +
+      '<strong>Sụt áp ước tính (ΔU):</strong> ' + duFinal.toFixed(2) + ' V (' + pct.toFixed(2) + '%)';
+  };
+
+  // 2. Breaker & Contactor Selector
+  window.calcBreaker = function () {
+    var phase = document.getElementById('b-phase').value;
+    var pKw = parseFloat(document.getElementById('b-power').value) || 0;
+    var type = document.getElementById('b-type').value;
+    var u = phase === '3' ? 380 : 220;
+    var iLoad = phase === '3' ? (pKw * 1000) / (Math.sqrt(3) * u * 0.85) : (pKw * 1000) / (u * 0.85);
+    var factor = type === 'motor' ? 1.5 : 1.25;
+    var std = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 630];
+    var cb = std.find(function (v) { return v >= iLoad * factor; }) || 630;
+    var cont = std.find(function (v) { return v >= iLoad * 1.15; }) || 630;
+    var kind = cb <= 63 ? 'MCB' : 'MCCB';
+    document.getElementById('b-res').innerHTML =
+      '<strong>Dòng làm việc (I):</strong> ' + iLoad.toFixed(2) + ' A<br>' +
+      '<strong>Aptomat đề xuất:</strong> ' + kind + ' ' + cb + ' A (' + (phase === '3' ? '3P/4P' : '1P/2P') + ')<br>' +
+      (type === 'motor' ? '<strong>Contactor (AC-3) đề xuất:</strong> ≥ ' + cont + ' A | <strong>Relay nhiệt chỉnh:</strong> ~' + iLoad.toFixed(1) + ' A' : '<strong>Phụ tải thuần trở / chiếu sáng</strong>');
+  };
+
+  // 3. Capacitor Bank (cos phi)
+  window.calcCapacitor = function () {
+    var p = parseFloat(document.getElementById('k-power').value) || 0;
+    var c1 = parseFloat(document.getElementById('k-c1').value) || 0.72;
+    var c2 = parseFloat(document.getElementById('k-c2').value) || 0.95;
+    var t1 = Math.tan(Math.acos(Math.min(0.999, Math.max(0.1, c1))));
+    var t2 = Math.tan(Math.acos(Math.min(0.999, Math.max(0.1, c2))));
+    var qc = p * (t1 - t2);
+    document.getElementById('k-res').innerHTML =
+      '<strong>Dung lượng tụ bù cần thiết (Qc):</strong> ' + Math.max(0, qc).toFixed(2) + ' kVAr<br>' +
+      '<strong>Gợi ý cấp tụ:</strong> Chia ' + Math.ceil(Math.max(5, qc) / 10) + ' cấp × 10 kVAr (hoặc bộ tụ 5–15 kVAr) với bộ điều khiển hệ số công suất.';
+  };
+
+  // 4. Unit Converter
+  window.calcConvert = function () {
+    var val = parseFloat(document.getElementById('u-val').value) || 0;
+    var from = document.getElementById('u-from').value;
+    var kw = from === 'kw' ? val : from === 'hp' ? val * 0.7457 : val * 0.85;
+    var hp = kw / 0.7457;
+    var kva = kw / 0.85;
+    var i3 = (kw * 1000) / (Math.sqrt(3) * 380 * 0.85);
+    document.getElementById('u-res').innerHTML =
+      '<strong>kW:</strong> ' + kw.toFixed(3) + ' kW &nbsp;|&nbsp; ' +
+      '<strong>HP (Mã lực):</strong> ' + hp.toFixed(3) + ' HP &nbsp;|&nbsp; ' +
+      '<strong>kVA (cosφ=0.85):</strong> ' + kva.toFixed(3) + ' kVA &nbsp;|&nbsp; ' +
+      '<strong>Dòng 3 pha 380V:</strong> ' + i3.toFixed(2) + ' A';
+  };
+})();

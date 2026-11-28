@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vi Điều Khiển (MCU)</title>
+  <meta name="description" content="ESP32, ESP8266, STM32, Arduino và lập trình firmware nhúng.">
+  <link rel="icon" href="../../assets/images/9c1b2f9d12dc.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body data-root="../../">
+  
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div>⚡ Dũng Automation — Kỹ sư Điện Công Nghiệp, Tự Động Hóa & Phần Mềm CAD</div>
+      <div class="top-bar-links">
+        <a href="https://zalo.me/0398732177" target="_blank">Zalo: 0398.732.177</a>
+        <a href="mailto:dungautomation@gmail.com">dungautomation@gmail.com</a>
+        <a href="https://github.com/Dungautomation-dev" target="_blank">GitHub</a>
+        <a href="https://www.tiktok.com/@dungautomation.com" target="_blank">TikTok</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../../">
+        <img src="../../assets/images/9c1b2f9d12dc.png" alt="Dũng Automation" onerror="this.style.display='none'">
+        <span>Dũng Automation</span>
+      </a>
+      <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item">
+          <a class="nav-link" href="../../home/">Trang chủ ▾</a>
+          <ul class="nav-dropdown">
+            <li><a href="../../home/dung-le-tools/">Dũng Lê Tools</a></li>
+            <li><a href="../../home/calculation-tools/">Công cụ tính toán</a></li>
+            <li><a href="../../home/lisp-collection/">Lisp Sưu Tầm</a></li>
+            <li><a href="../../home/software/">Phần mềm</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="../../projects/">Dự án</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="../../industrial-electricity/">Điện công nghiệp ▾</a>
+          <ul class="nav-dropdown">
+            <li><a href="../../industrial-electricity/low-voltage/">Hạ thế (LV)</a></li>
+            <li><a href="../../industrial-electricity/medium-voltage/">Trung thế (MV)</a></li>
+            <li><a href="../../industrial-electricity/high-voltage/">Cao thế (HV)</a></li>
+            <li><a href="../../industrial-electricity/documents/">Tài liệu</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="../../automation/">Tự động hoá ▾</a>
+          <ul class="nav-dropdown">
+            <li><a href="../../automation/plc/">PLC</a></li>
+            <li><a href="../../automation/hmi/">HMI</a></li>
+            <li><a href="../../automation/scada/">SCADA</a></li>
+            <li><a href="../../automation/communication/">Truyền thông</a></li>
+            <li><a href="../../automation/documents/">Tài liệu</a></li>
+          </ul>
+        </li>
+        <li class="nav-item active">
+          <a class="nav-link" href="../../embedded-systems/">Hệ thống nhúng ▾</a>
+          <ul class="nav-dropdown">
+            <li><a href="../../embedded-systems/internet-of-things/">Internet of Things</a></li>
+            <li><a href="../../embedded-systems/microcontrollers/">Vi điều khiển</a></li>
+            <li><a href="../../embedded-systems/documents/">Tài liệu</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="open-search-btn" title="Tìm kiếm (Ctrl+K)">🔍 Tìm kiếm</button>
+        <button class="icon-btn mobile-toggle" id="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+  <main>
+      
+      <section class="page-hero">
+        <div class="container">
+          <div class="breadcrumb"><a href="../../">Trang chủ</a> <span>/</span> <span>Hệ Thống Nhúng</span> <span>/</span> <span>Vi Điều Khiển (MCU)</span></div>
+          <h1>Vi Điều Khiển (MCU)</h1>
+          <p class="subtitle">ESP32, ESP8266, STM32, Arduino và lập trình firmware nhúng.</p>
+        </div>
+      </section>
+      <div class="container">
+        <div class="content-layout">
+          <div><div class="article-card legacy-content"><section id="h.54dcf41a119e2430_34" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-wNfPc Ft7HRd-AhqUyc-wNfPc purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-wNfPc Ktthjf-AhqUyc-wNfPc JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.2fad256ea9f8b724_159" class="hJDwNd-AhqUyc-wNfPc Ft7HRd-AhqUyc-wNfPc pSzOP-AhqUyc-wNfPc Ktthjf-AhqUyc-wNfPc jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd baZpAe"><div class="t3iYD"><img src="../../assets/images/f296916962f4.png" class="CENy8b" role="img"></div></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc yYI8W HQwdzb"><div class="JNdkSc-SmKAyb LkDMRd"><div class="vhaaFf qUO6Ue" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me" jsaction="click:uYnbT;JIbuQc:uYnbT;"><div id="h.6b594562881237c5_141" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe" role="main" tabindex="0"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="j9e5Sc C9DxTc " style="font-family: Bitter, Arial; font-variant: normal; font-weight: 700; vertical-align: baseline;">Arduino</span></p></div></div><div role="button" class="uArJ5e Y5FYJe cjq2Db zGbri" jscontroller="VXdfxd" jsaction="click:cOuCgd; mousedown:UX7yZ; mouseup:lbsD7e; mouseenter:tfO1Yc; mouseleave:JywGue;touchstart:p6p2H; touchmove:FwuNnf; touchend:yfqBxc(preventDefault=true); touchcancel:JMtRjd;focus:AHmuwe; blur:O22p3e; contextmenu:mg9Pef;" jsshadow aria-label="Expand Arduino
+" tabindex="0" data-tooltip="Expand" aria-expanded="false" data-tooltip-vertical-offset="-12" data-tooltip-horizontal-offset="0"><div class="PDXc1b MbhUzd" jsname="ksKsZd"></div><span jsslot class="XuQwKc"><span class="GmuOkf"><span class="DPvwYc Vtm4Z" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class=" NMm5M"><path d="M5.41 7.59L4 9l8 8 8-8-1.41-1.41L12 14.17"/></svg></span></span></span></div><div role="button" class="uArJ5e Y5FYJe cjq2Db amZmwc" jscontroller="VXdfxd" jsaction="click:cOuCgd; mousedown:UX7yZ; mouseup:lbsD7e; mouseenter:tfO1Yc; mouseleave:JywGue;touchstart:p6p2H; touchmove:FwuNnf; touchend:yfqBxc(preventDefault=true); touchcancel:JMtRjd;focus:AHmuwe; blur:O22p3e; contextmenu:mg9Pef;" jsshadow aria-label="Collapse Arduino
+" tabindex="0" data-tooltip="Collapse" aria-expanded="true" data-tooltip-vertical-offset="-12" data-tooltip-horizontal-offset="0"><div class="PDXc1b MbhUzd" jsname="ksKsZd"></div><span jsslot class="XuQwKc"><span class="GmuOkf"><span class="DPvwYc Vtm4Z" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class=" NMm5M"><path d="M18.59 16.41L20 15l-8-8-8 8 1.41 1.41L12 9.83"/></svg></span></span></span></div></div></div><div class="oKdM2c ZZyype"><div id="h.6b594562881237c5_143" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">* Tài liệu sưu tầm</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="">Link tải: Đang cập nhật...</span></p></div></div></div></div></div></div></div></div></div></section><section id="h.54dcf41a119e2430_43" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-wNfPc Ft7HRd-AhqUyc-wNfPc purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-wNfPc Ktthjf-AhqUyc-wNfPc JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.2fad256ea9f8b724_163" class="hJDwNd-AhqUyc-wNfPc Ft7HRd-AhqUyc-wNfPc pSzOP-AhqUyc-wNfPc Ktthjf-AhqUyc-wNfPc jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd baZpAe"><div class="t3iYD"><img src="../../assets/images/c75d29fcb64b.jpg" class="CENy8b" role="img"></div></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc yYI8W HQwdzb"><div class="JNdkSc-SmKAyb LkDMRd"><div class="vhaaFf qUO6Ue" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me" jsaction="click:uYnbT;JIbuQc:uYnbT;"><div id="h.36661f9bbf8cf0a8_15" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="j9e5Sc C9DxTc " style="font-family: Bitter, Arial; font-variant: normal; font-weight: 700; vertical-align: baseline;">Node MCU</span></p></div></div><div role="button" class="uArJ5e Y5FYJe cjq2Db zGbri" jscontroller="VXdfxd" jsaction="click:cOuCgd; mousedown:UX7yZ; mouseup:lbsD7e; mouseenter:tfO1Yc; mouseleave:JywGue;touchstart:p6p2H; touchmove:FwuNnf; touchend:yfqBxc(preventDefault=true); touchcancel:JMtRjd;focus:AHmuwe; blur:O22p3e; contextmenu:mg9Pef;" jsshadow aria-label="Expand Node MCU
+" tabindex="0" data-tooltip="Expand" aria-expanded="false" data-tooltip-vertical-offset="-12" data-tooltip-horizontal-offset="0"><div class="PDXc1b MbhUzd" jsname="ksKsZd"></div><span jsslot class="XuQwKc"><span class="GmuOkf"><span class="DPvwYc Vtm4Z" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class=" NMm5M"><path d="M5.41 7.59L4 9l8 8 8-8-1.41-1.41L12 14.17"/></svg></span></span></span></div><div role="button" class="uArJ5e Y5FYJe cjq2Db amZmwc" jscontroller="VXdfxd" jsaction="click:cOuCgd; mousedown:UX7yZ; mouseup:lbsD7e; mouseenter:tfO1Yc; mouseleave:JywGue;touchstart:p6p2H; touchmove:FwuNnf; touchend:yfqBxc(preventDefault=true); touchcancel:JMtRjd;focus:AHmuwe; blur:O22p3e; contextmenu:mg9Pef;" jsshadow aria-label="Collapse Node MCU
+" tabindex="0" data-tooltip="Collapse" aria-expanded="true" data-tooltip-vertical-offset="-12" data-tooltip-horizontal-offset="0"><div class="PDXc1b MbhUzd" jsname="ksKsZd"></div><span jsslot class="XuQwKc"><span class="GmuOkf"><span class="DPvwYc Vtm4Z" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class=" NMm5M"><path d="M18.59 16.41L20 15l-8-8-8 8 1.41 1.41L12 9.83"/></svg></span></span></span></div></div></div><div class="oKdM2c ZZyype"><div id="h.36661f9bbf8cf0a8_17" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="">1. </span><span class="C9DxTc " style="font-variant: normal;">Thư viện ESP32 cho Arduino IDE</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link: </span><a class="XqQF9c" href="https://github.com/espressif/arduino-esp32" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://github.com/espressif/arduino-esp32</span></a><span class="C9DxTc " style="font-variant: normal;"> </span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="">2. </span><span class="C9DxTc " style="font-variant: normal;">Thư viện ESP8266 cho Arduino IDE</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link: </span><a class="XqQF9c" href="https://github.com/esp8266/arduino" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://github.com/esp8266/arduino</span></a><span class="C9DxTc " style="font-variant: normal;"> </span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="">3. Project hay ho</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">a, ESP32-Deauther</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link tải: </span><a class="XqQF9c" href="https://github.com/SameerAlSahab/ESP32-Deauther" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://github.com/SameerAlSahab/ESP32-Deauther</span></a></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">b, ESP8266-Deauther</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link tải: </span><a class="XqQF9c" href="https://github.com/clu3bot/EasyFlash-for-Deauther" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://github.com/clu3bot/EasyFlash-for-Deauther</span></a><span class="C9DxTc " style="font-variant: normal;"> </span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">* Tài liệu sưu tầm</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link tải: Đang cập nhật...</span></p></div></div></div></div></div></div></div></div></div></section><section id="h.54dcf41a119e2430_47" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-wNfPc Ft7HRd-AhqUyc-wNfPc purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-wNfPc Ktthjf-AhqUyc-wNfPc JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.2fad256ea9f8b724_164" class="hJDwNd-AhqUyc-wNfPc Ft7HRd-AhqUyc-wNfPc pSzOP-AhqUyc-wNfPc Ktthjf-AhqUyc-wNfPc jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd baZpAe"><div class="t3iYD"><img src="../../assets/images/465041362fcc.png" class="CENy8b" role="img"></div></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc yYI8W HQwdzb"><div class="JNdkSc-SmKAyb LkDMRd"><div class="vhaaFf qUO6Ue" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me" jsaction="click:uYnbT;JIbuQc:uYnbT;"><div id="h.36661f9bbf8cf0a8_3" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="j9e5Sc C9DxTc " style="font-family: Bitter, Arial; font-variant: normal; font-weight: 700; vertical-align: baseline;">STM32</span></p></div></div><div role="button" class="uArJ5e Y5FYJe cjq2Db zGbri" jscontroller="VXdfxd" jsaction="click:cOuCgd; mousedown:UX7yZ; mouseup:lbsD7e; mouseenter:tfO1Yc; mouseleave:JywGue;touchstart:p6p2H; touchmove:FwuNnf; touchend:yfqBxc(preventDefault=true); touchcancel:JMtRjd;focus:AHmuwe; blur:O22p3e; contextmenu:mg9Pef;" jsshadow aria-label="Expand STM32
+" tabindex="0" data-tooltip="Expand" aria-expanded="false" data-tooltip-vertical-offset="-12" data-tooltip-horizontal-offset="0"><div class="PDXc1b MbhUzd" jsname="ksKsZd"></div><span jsslot class="XuQwKc"><span class="GmuOkf"><span class="DPvwYc Vtm4Z" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class=" NMm5M"><path d="M5.41 7.59L4 9l8 8 8-8-1.41-1.41L12 14.17"/></svg></span></span></span></div><div role="button" class="uArJ5e Y5FYJe cjq2Db amZmwc" jscontroller="VXdfxd" jsaction="click:cOuCgd; mousedown:UX7yZ; mouseup:lbsD7e; mouseenter:tfO1Yc; mouseleave:JywGue;touchstart:p6p2H; touchmove:FwuNnf; touchend:yfqBxc(preventDefault=true); touchcancel:JMtRjd;focus:AHmuwe; blur:O22p3e; contextmenu:mg9Pef;" jsshadow aria-label="Collapse STM32
+" tabindex="0" data-tooltip="Collapse" aria-expanded="true" data-tooltip-vertical-offset="-12" data-tooltip-horizontal-offset="0"><div class="PDXc1b MbhUzd" jsname="ksKsZd"></div><span jsslot class="XuQwKc"><span class="GmuOkf"><span class="DPvwYc Vtm4Z" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class=" NMm5M"><path d="M18.59 16.41L20 15l-8-8-8 8 1.41 1.41L12 9.83"/></svg></span></span></span></div></div></div><div class="oKdM2c ZZyype"><div id="h.36661f9bbf8cf0a8_5" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Thông tin về phần mềm: </span><a class="XqQF9c" href="https://www.st.com/en/development-tools/stm32cubeide.html" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://www.st.com/en/development-tools/stm32cubeide.html</span></a><span class="C9DxTc " style="font-variant: normal;"> </span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Các project: </span><a class="XqQF9c" href="https://github.com/finlandev/Embedded-Systems-Projects" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://github.com/finlandev/Embedded-Systems-Projects</span></a></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">* Tài liệu sưu tầm</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link tải: Đang cập nhật...</span></p></div></div></div></div></div></div></div></div></div></section><section id="h.54dcf41a119e2430_51" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-wNfPc Ft7HRd-AhqUyc-wNfPc purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-wNfPc Ktthjf-AhqUyc-wNfPc JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.2fad256ea9f8b724_165" class="hJDwNd-AhqUyc-wNfPc Ft7HRd-AhqUyc-wNfPc pSzOP-AhqUyc-wNfPc Ktthjf-AhqUyc-wNfPc jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd baZpAe"><div class="t3iYD"><img src="../../assets/images/e1631cd07443.png" class="CENy8b" role="img"></div></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc yYI8W HQwdzb"><div class="JNdkSc-SmKAyb LkDMRd"><div class="vhaaFf qUO6Ue" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me" jsaction="click:uYnbT;JIbuQc:uYnbT;"><div id="h.36661f9bbf8cf0a8_9" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="j9e5Sc C9DxTc " style="font-family: Bitter, Arial; font-variant: normal; font-weight: 700; vertical-align: baseline;">PIC</span></p></div></div><div role="button" class="uArJ5e Y5FYJe cjq2Db zGbri" jscontroller="VXdfxd" jsaction="click:cOuCgd; mousedown:UX7yZ; mouseup:lbsD7e; mouseenter:tfO1Yc; mouseleave:JywGue;touchstart:p6p2H; touchmove:FwuNnf; touchend:yfqBxc(preventDefault=true); touchcancel:JMtRjd;focus:AHmuwe; blur:O22p3e; contextmenu:mg9Pef;" jsshadow aria-label="Expand PIC
+" tabindex="0" data-tooltip="Expand" aria-expanded="false" data-tooltip-vertical-offset="-12" data-tooltip-horizontal-offset="0"><div class="PDXc1b MbhUzd" jsname="ksKsZd"></div><span jsslot class="XuQwKc"><span class="GmuOkf"><span class="DPvwYc Vtm4Z" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class=" NMm5M"><path d="M5.41 7.59L4 9l8 8 8-8-1.41-1.41L12 14.17"/></svg></span></span></span></div><div role="button" class="uArJ5e Y5FYJe cjq2Db amZmwc" jscontroller="VXdfxd" jsaction="click:cOuCgd; mousedown:UX7yZ; mouseup:lbsD7e; mouseenter:tfO1Yc; mouseleave:JywGue;touchstart:p6p2H; touchmove:FwuNnf; touchend:yfqBxc(preventDefault=true); touchcancel:JMtRjd;focus:AHmuwe; blur:O22p3e; contextmenu:mg9Pef;" jsshadow aria-label="Collapse PIC
+" tabindex="0" data-tooltip="Collapse" aria-expanded="true" data-tooltip-vertical-offset="-12" data-tooltip-horizontal-offset="0"><div class="PDXc1b MbhUzd" jsname="ksKsZd"></div><span jsslot class="XuQwKc"><span class="GmuOkf"><span class="DPvwYc Vtm4Z" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class=" NMm5M"><path d="M18.59 16.41L20 15l-8-8-8 8 1.41 1.41L12 9.83"/></svg></span></span></span></div></div></div><div class="oKdM2c ZZyype"><div id="h.36661f9bbf8cf0a8_11" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Thông tin về phần mềm lập trình: </span><a class="XqQF9c" href="https://www.youtube.com/watch?v=QzqULioL384" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://www.youtube.com/watch?v=QzqULioL384</span></a><span class="C9DxTc " style="font-variant: normal;"> </span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">* Tài liệu sưu tầm</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link tải: Đang cập nhật...</span></p></div></div></div></div></div></div></div></div></div></section></div><div class="Xpil1b xgQ6eb"></div></div></div>
+          <aside class="toc-sidebar">
+            <div class="toc-title">Mục lục trang</div>
+            <ul class="toc-list" id="toc-list"></ul>
+          </aside>
+        </div>
+      </div></main>
+  
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Dũng Automation</h4>
+          <p style="font-size:0.88rem;color:#94a3b8;max-width:380px;">
+            Kỹ sư Điện Công Nghiệp, Tự Động Hóa & Phát Triển Phần Mềm (C# WPF / AutoCAD Plugin).
+            Chia sẻ kiến thức thực chiến, công cụ tính toán và tài nguyên kỹ thuật cho cộng đồng.
+          </p>
+        </div>
+        <div>
+          <h4>Chuyên mục chính</h4>
+          <ul>
+            <li><a href="../../industrial-electricity/">Điện Công Nghiệp (LV / MV / HV)</a></li>
+            <li><a href="../../automation/">Tự Động Hóa (PLC / HMI / SCADA)</a></li>
+            <li><a href="../../embedded-systems/">Hệ Thống Nhúng & IoT</a></li>
+            <li><a href="../../home/calculation-tools/">Công cụ Tính toán Kỹ thuật</a></li>
+            <li><a href="../../home/dung-le-tools/">Dũng Lê Tools & AutoLISP</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kết nối & Liên hệ</h4>
+          <ul>
+            <li><a href="https://zalo.me/0398732177" target="_blank">Zalo: 0398.732.177</a></li>
+            <li><a href="https://github.com/Dungautomation-dev" target="_blank">GitHub: Dungautomation-dev</a></li>
+            <li><a href="https://www.facebook.com/leducdung.2001" target="_blank">Facebook Cá Nhân</a></li>
+            <li><a href="https://dungautomation.blogspot.com/" target="_blank">Blogspot Kỹ Thuật</a></li>
+            <li><a href="mailto:dungautomation@gmail.com">dungautomation@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dũng Automation. All rights reserved.</span>
+        <span>Built for Speed, Clarity & Open Engineering Knowledge</span>
+      </div>
+    </div>
+  </footer>
+  <div class="modal-backdrop" id="search-backdrop">
+    <div class="search-modal">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="site-search-input" placeholder="Tìm bài viết, PLC, SCADA, Tủ điện, Tools, Tài liệu...">
+        <button class="icon-btn" id="close-search-btn" style="background:#f1f5f9;color:#334155;">ESC</button>
+      </div>
+      <div class="search-results" id="site-search-results"></div>
+    </div>
+  </div>
+  <div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt="Preview"></div>
+  <script src="../../assets/js/search-index.js"></script>
+  <script src="../../assets/js/app.js"></script>
+  
+</body>
+</html>

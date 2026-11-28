@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Motor Selection Tool</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f8;
+padding:20px;
+}
+
+.container{
+background:white;
+padding:25px;
+border-radius:8px;
+max-width:900px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-bottom:20px;
+}
+
+td,th{
+border:1px solid #ccc;
+padding:8px;
+text-align:center;
+}
+
+input{
+width:80px;
+text-align:center;
+}
+
+.result{
+background:#e8f4ff;
+font-weight:bold;
+}
+
+button{
+padding:10px 20px;
+margin:5px;
+border:none;
+background:#2b7cff;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1c5fd6;
+}
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+}
+
+.popup-content{
+background:white;
+width:420px;
+padding:20px;
+margin:120px auto;
+border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Tính động cơ 3 pha</h2>
+
+<table>
+<tr>
+<th>P (kW)</th>
+<th>U (V)</th>
+<th>Cosφ</th>
+<th>Hiệu suất (%)</th>
+<th>Idm (A)</th>
+<th>Contactor (A)</th>
+<th>Rơ le nhiệt (A)</th>
+<th>Dây (mm²)</th>
+</tr>
+
+<tr>
+
+<td><input id="p3" value="11"></td>
+<td><input id="u3" value="380"></td>
+<td><input id="cos3" value="0.8"></td>
+<td><input id="eff3" value="90"></td>
+
+<td class="result" id="idm3">-</td>
+<td class="result" id="contactor3">-</td>
+<td class="result" id="rln3">-</td>
+<td class="result" id="wire3">-</td>
+
+</tr>
+
+</table>
+
+<h2>Tính động cơ 1 pha</h2>
+
+<table>
+
+<tr>
+<th>P (kW)</th>
+<th>U (V)</th>
+<th>Cosφ</th>
+<th>Hiệu suất (%)</th>
+<th>Idm (A)</th>
+<th>Contactor (A)</th>
+<th>Rơ le nhiệt (A)</th>
+<th>Dây (mm²)</th>
+</tr>
+
+<tr>
+
+<td><input id="p1" value="1.5"></td>
+<td><input id="u1" value="220"></td>
+<td><input id="cos1" value="0.9"></td>
+<td><input id="eff1" value="95"></td>
+
+<td class="result" id="idm1">-</td>
+<td class="result" id="contactor1">-</td>
+<td class="result" id="rln1">-</td>
+<td class="result" id="wire1">-</td>
+
+</tr>
+
+</table>
+
+<center>
+
+<button onclick="calc()">TÍNH TOÁN</button>
+<button onclick="starDelta()">KHỞI ĐỘNG SAO TAM GIÁC</button>
+
+</center>
+
+</div>
+
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<h3>Tính khởi động sao tam giác</h3>
+
+<p>Dòng động cơ: <b id="popupIdm"></b> A</p>
+
+<table>
+
+<tr>
+<th>Thiết bị</th>
+<th>Dòng (A)</th>
+</tr>
+
+<tr>
+<td>Main contactor</td>
+<td id="mainCt"></td>
+</tr>
+
+<tr>
+<td>Delta contactor</td>
+<td id="deltaCt"></td>
+</tr>
+
+<tr>
+<td>Star contactor</td>
+<td id="starCt"></td>
+</tr>
+
+<tr>
+<td>RLN trong dải</td>
+<td id="rlnDelta"></td>
+</tr>
+
+</table>
+
+<center>
+<button onclick="closePopup()">Đóng</button>
+</center>
+
+</div>
+
+</div>
+
+
+<script>
+
+function roundCable(i){
+
+let sizes=[2.5,4,6,10,16,25,35,50,70,95,120,150,185,240];
+
+for(let s of sizes){
+if(i<=s) return s;
+}
+
+return ">240";
+
+}
+
+function calc(){
+
+let p3=parseFloat(document.getElementById("p3").value);
+let u3=parseFloat(document.getElementById("u3").value);
+let cos3=parseFloat(document.getElementById("cos3").value);
+let eff3=parseFloat(document.getElementById("eff3").value)/100;
+
+let idm3=(p3*1000)/(1.732*u3*cos3*eff3);
+
+document.getElementById("idm3").innerHTML=idm3.toFixed(2);
+document.getElementById("contactor3").innerHTML=(idm3*1.5).toFixed(1);
+document.getElementById("rln3").innerHTML=(idm3*1.1).toFixed(1);
+document.getElementById("wire3").innerHTML=roundCable(idm3/6);
+
+
+let p1=parseFloat(document.getElementById("p1").value);
+let u1=parseFloat(document.getElementById("u1").value);
+let cos1=parseFloat(document.getElementById("cos1").value);
+let eff1=parseFloat(document.getElementById("eff1").value)/100;
+
+let idm1=(p1*1000)/(u1*cos1*eff1);
+
+document.getElementById("idm1").innerHTML=idm1.toFixed(2);
+document.getElementById("contactor1").innerHTML=(idm1*1.5).toFixed(1);
+document.getElementById("rln1").innerHTML=(idm1*1.1).toFixed(1);
+document.getElementById("wire1").innerHTML=roundCable(idm1/6);
+
+}
+
+function starDelta(){
+
+let idm=parseFloat(document.getElementById("idm3").innerHTML);
+
+if(!idm){
+alert("Hãy tính Idm trước");
+return;
+}
+
+document.getElementById("popupIdm").innerHTML=idm.toFixed(2);
+
+let main=idm;
+let delta=idm;
+let star=idm*0.58;
+
+let rln_min=1.1*idm/2;
+let rln_max=1.3*idm/2;
+
+document.getElementById("mainCt").innerHTML=main.toFixed(1);
+document.getElementById("deltaCt").innerHTML=delta.toFixed(1);
+document.getElementById("starCt").innerHTML=star.toFixed(1);
+
+document.getElementById("rlnDelta").innerHTML=rln_min.toFixed(1)+" → "+rln_max.toFixed(1);
+
+document.getElementById("popup").style.display="block";
+
+}
+
+function closePopup(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
