@@ -110,38 +110,504 @@
     <div class="topic-panel active" id="topic-0">
       <div class="topic-panel-header">
         <img src="../../assets/images/f296916962f4.png" alt="Arduino">
-        <div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
           <h2>Arduino</h2>
+          <a class="tag-link" href="https://docs.arduino.cc/" target="_blank" rel="noopener">Tài liệu chính thức Arduino Docs &nearr;</a>
         </div>
       </div>
-      <div class="legacy-content"><div class="oKdM2c ZZyype"><div id="h.6b594562881237c5_143" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">* Tài liệu sưu tầm</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="">Link tải: Đang cập nhật...</span></p></div></div></div></div></div>
+
+      <h3>1. Tổng quan &amp; Ứng dụng</h3>
+      <p>Nền tảng vi điều khiển mã nguồn mở phổ biến nhất cho tạo mẫu nhanh (prototyping), điều khiển cảm biến, động cơ và kết nối Modbus/IoT. Lập trình bằng C/C++ trên Arduino IDE, PlatformIO hoặc Arduino CLI.</p>
+      <div class="mcu-note-box">
+        <strong>Điểm nổi bật:</strong>
+        <ul style="margin:6px 0 0 18px;padding:0;"><li>Hệ sinh thái thư viện cực lớn (I2C, SPI, UART, PID, Modbus, Servo, màn hình OLED/TFT).</li><li>Phù hợp cả học tập lẫn làm mạch điều khiển phụ trợ, test cảm biến công nghiệp.</li><li>Dễ dàng chuyển đổi sang dòng AVR (Uno/Mega), SAMD21 hoặc Renesas RA4M1 (Uno R4).</li></ul>
+      </div>
+
+      <h3>2. Một số dòng vi điều khiển phổ biến</h3>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Board / Chip</th>
+              <th>Kiến trúc &amp; Xung nhịp</th>
+              <th>Điện áp</th>
+              <th>Ngoại vi chính</th>
+              <th>Bộ nhớ</th>
+            </tr>
+          </thead>
+          <tbody>
+      <tr>
+        <td><strong>Arduino Uno R3</strong></td>
+        <td>ATmega328P (8-bit, 16 MHz)</td>
+        <td><span class="badge">5V</span></td>
+        <td>14 Digital / 6 Analog (10-bit)</td>
+        <td><span class="badge badge-accent">32 KB Flash / 2 KB SRAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>Arduino Mega 2560</strong></td>
+        <td>ATmega2560 (8-bit, 16 MHz)</td>
+        <td><span class="badge">5V</span></td>
+        <td>54 Digital / 16 Analog / 4 UART</td>
+        <td><span class="badge badge-accent">256 KB Flash / 8 KB SRAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>Arduino Nano</strong></td>
+        <td>ATmega328P (8-bit, 16 MHz)</td>
+        <td><span class="badge">5V</span></td>
+        <td>22 Digital / 8 Analog</td>
+        <td><span class="badge badge-accent">32 KB Flash / 2 KB SRAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>Arduino Uno R4 WiFi</strong></td>
+        <td>RA4M1 (32-bit, 48 MHz) + ESP32-S3</td>
+        <td><span class="badge">5V</span></td>
+        <td>CAN Bus, 12-bit DAC, Wi-Fi/BLE</td>
+        <td><span class="badge badge-accent">256 KB Flash / 32 KB SRAM</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:24px;">3. Kho lưu trữ GitHub hay &amp; đáng tham khảo</h3>
+      <div class="mcu-repo-grid">
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">arduino/arduino-cli</h4>
+          <p class="mcu-repo-desc">Công cụ dòng lệnh chính thức giúp biên dịch, nạp firmware và quản lý thư viện Arduino tự động.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Official • CLI</span>
+          <a class="tag-link" href="https://github.com/arduino/arduino-cli" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">bblanchon/ArduinoJson</h4>
+          <p class="mcu-repo-desc">Thư viện parse & serialize JSON siêu nhẹ, tối ưu bộ nhớ RAM cho Arduino và hệ thống nhúng C++.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">JSON • C++</span>
+          <a class="tag-link" href="https://github.com/bblanchon/ArduinoJson" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">RobTillaart/Arduino</h4>
+          <p class="mcu-repo-desc">Kho thư viện cảm biến, ADC, bộ lọc tín hiệu, toán học và driver thiết bị thực tế rất phong phú.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Libraries • Sensors</span>
+          <a class="tag-link" href="https://github.com/RobTillaart/Arduino" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">br3ttb/Arduino-PID-Library</h4>
+          <p class="mcu-repo-desc">Thư viện thuật toán điều khiển PID chuẩn cho ổn định nhiệt độ, tốc độ động cơ DC và vòng kín.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Control • PID</span>
+          <a class="tag-link" href="https://github.com/br3ttb/Arduino-PID-Library" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">Arduino-IRremote/Arduino-IRremote</h4>
+          <p class="mcu-repo-desc">Thư viện thu/phát tín hiệu điều khiển hồng ngoại hỗ trợ đa giao thức (NEC, Sony, RC5...).</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">IR • Protocol</span>
+          <a class="tag-link" href="https://github.com/Arduino-IRremote/Arduino-IRremote" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">adafruit/DHT-sensor-library</h4>
+          <p class="mcu-repo-desc">Thư viện đọc cảm biến nhiệt độ & độ ẩm DHT11/DHT22 ổn định, dễ tích hợp.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Sensor • Adafruit</span>
+          <a class="tag-link" href="https://github.com/adafruit/DHT-sensor-library" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div></div>
     </div>
     <div class="topic-panel" id="topic-1">
       <div class="topic-panel-header">
         <img src="../../assets/images/c75d29fcb64b.jpg" alt="Node MCU">
-        <div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
           <h2>Node MCU</h2>
+          <a class="tag-link" href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/" target="_blank" rel="noopener">Tài liệu chính thức Espressif ESP-IDF &nearr;</a>
         </div>
       </div>
-      <div class="legacy-content"><div class="oKdM2c ZZyype"><div id="h.36661f9bbf8cf0a8_17" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="">1. </span><span class="C9DxTc " style="font-variant: normal;">Thư viện ESP32 cho Arduino IDE</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link: </span><a class="XqQF9c" href="https://github.com/espressif/arduino-esp32" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://github.com/espressif/arduino-esp32</span></a><span class="C9DxTc " style="font-variant: normal;"> </span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="">2. </span><span class="C9DxTc " style="font-variant: normal;">Thư viện ESP8266 cho Arduino IDE</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link: </span><a class="XqQF9c" href="https://github.com/esp8266/arduino" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://github.com/esp8266/arduino</span></a><span class="C9DxTc " style="font-variant: normal;"> </span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="">3. Project hay ho</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">a, ESP32-Deauther</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link tải: </span><a class="XqQF9c" href="https://github.com/SameerAlSahab/ESP32-Deauther" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://github.com/SameerAlSahab/ESP32-Deauther</span></a></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">b, ESP8266-Deauther</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link tải: </span><a class="XqQF9c" href="https://github.com/clu3bot/EasyFlash-for-Deauther" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://github.com/clu3bot/EasyFlash-for-Deauther</span></a><span class="C9DxTc " style="font-variant: normal;"> </span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">* Tài liệu sưu tầm</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link tải: Đang cập nhật...</span></p></div></div></div></div></div>
+
+      <h3>1. Tổng quan &amp; Ứng dụng</h3>
+      <p>Hệ sinh thái vi điều khiển tích hợp Wi-Fi & Bluetooth của Espressif (ESP8266 NodeMCU & ESP32). Hiệu năng cao, giá thành tối ưu, là lựa chọn hàng đầu cho các hệ thống IoT, Smart Home, giám sát năng lượng và Gateway MQTT/Modbus.</p>
+      <div class="mcu-note-box">
+        <strong>Điểm nổi bật:</strong>
+        <ul style="margin:6px 0 0 18px;padding:0;"><li>Tích hợp sẵn Wi-Fi 2.4GHz (ESP8266/ESP32) và Bluetooth/BLE (ESP32), hỗ trợ OTA nạp firmware qua mạng.</li><li>Lập trình linh hoạt bằng Arduino Core, ESP-IDF (FreeRTOS chuyên nghiệp), MicroPython hoặc Lua.</li><li>Dễ kết nối MQTT Broker, Web Server nội bộ, Home Assistant, ThingsBoard hoặc SCADA.</li></ul>
+      </div>
+
+      <h3>2. Một số dòng vi điều khiển phổ biến</h3>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Board / Chip</th>
+              <th>Kiến trúc &amp; Xung nhịp</th>
+              <th>Điện áp</th>
+              <th>Ngoại vi chính</th>
+              <th>Bộ nhớ</th>
+            </tr>
+          </thead>
+          <tbody>
+      <tr>
+        <td><strong>NodeMCU ESP8266</strong></td>
+        <td>Tensilica L106 (32-bit, 80/160 MHz)</td>
+        <td><span class="badge">3.3V</span></td>
+        <td>Wi-Fi b/g/n, 11 GPIO, 1 ADC</td>
+        <td><span class="badge badge-accent">4 MB Flash / 80 KB RAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>ESP32-WROOM-32</strong></td>
+        <td>Xtensa Dual-Core LX6 (240 MHz)</td>
+        <td><span class="badge">3.3V</span></td>
+        <td>Wi-Fi + BLE, 34 GPIO, 18 ADC, CAN/I2S</td>
+        <td><span class="badge badge-accent">4 MB Flash / 520 KB SRAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>ESP32-S3</strong></td>
+        <td>Xtensa Dual-Core LX7 (240 MHz)</td>
+        <td><span class="badge">3.3V</span></td>
+        <td>Vector AI, USB OTG, LCD RGB, Wi-Fi/BLE 5</td>
+        <td><span class="badge badge-accent">8-16 MB Flash / PSRAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>ESP32-C3</strong></td>
+        <td>RISC-V Single-Core (160 MHz)</td>
+        <td><span class="badge">3.3V</span></td>
+        <td>Wi-Fi + BLE 5.0, tiêu thụ điện cực thấp</td>
+        <td><span class="badge badge-accent">4 MB Flash / 400 KB SRAM</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:24px;">3. Kho lưu trữ GitHub hay &amp; đáng tham khảo</h3>
+      <div class="mcu-repo-grid">
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">Dungautomation-dev/esp32-ai</h4>
+          <p class="mcu-repo-desc">Nghiên cứu & triển khai mô hình Edge AI và IoT trên vi điều khiển ESP32 (Dũng Automation).</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Dũng Automation • Edge AI</span>
+          <a class="tag-link" href="https://github.com/Dungautomation-dev/esp32-ai" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">espressif/esp-idf</h4>
+          <p class="mcu-repo-desc">Framework phát triển chính thức của Espressif cho ESP32/S3/C3/C6 xây dựng trên nền tảng FreeRTOS.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Official • FreeRTOS</span>
+          <a class="tag-link" href="https://github.com/espressif/esp-idf" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">espressif/arduino-esp32</h4>
+          <p class="mcu-repo-desc">Arduino Core chính thức cho họ ESP32, dễ tiếp cận và tương thích hàng nghìn thư viện Arduino.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Official • Arduino Core</span>
+          <a class="tag-link" href="https://github.com/espressif/arduino-esp32" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">esp8266/Arduino</h4>
+          <p class="mcu-repo-desc">Arduino Core chính thức cho ESP8266 / NodeMCU, ổn định cho các dự án Wi-Fi nhỏ gọn.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">ESP8266 • Core</span>
+          <a class="tag-link" href="https://github.com/esp8266/Arduino" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">nodemcu/nodemcu-firmware</h4>
+          <p class="mcu-repo-desc">Firmware NodeMCU gốc chạy ngôn ngữ Lua tương tác trực tiếp trên ESP8266 & ESP32.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Lua • Firmware</span>
+          <a class="tag-link" href="https://github.com/nodemcu/nodemcu-firmware" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">letscontrolit/ESPEasy</h4>
+          <p class="mcu-repo-desc">Firmware đa cảm biến No-Code tích hợp Web UI, MQTT, HTTP dành cho ESP8266/ESP32.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">MultiSensor • IoT</span>
+          <a class="tag-link" href="https://github.com/letscontrolit/ESPEasy" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">me-no-dev/ESPAsyncWebServer</h4>
+          <p class="mcu-repo-desc">Thư viện Web Server & WebSocket bất đồng bộ hiệu năng cao cho ESP8266 và ESP32.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">WebServer • Async</span>
+          <a class="tag-link" href="https://github.com/me-no-dev/ESPAsyncWebServer" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">agucova/awesome-esp</h4>
+          <p class="mcu-repo-desc">Danh sách tổng hợp (Awesome List) các dự án, thư viện và tài liệu hay nhất về ESP8266/ESP32.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Curated • Awesome</span>
+          <a class="tag-link" href="https://github.com/agucova/awesome-esp" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div></div>
     </div>
     <div class="topic-panel" id="topic-2">
       <div class="topic-panel-header">
         <img src="../../assets/images/465041362fcc.png" alt="STM32">
-        <div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
           <h2>STM32</h2>
+          <a class="tag-link" href="https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcus.html" target="_blank" rel="noopener">Tài liệu & Datasheet chính hãng ST &nearr;</a>
         </div>
       </div>
-      <div class="legacy-content"><div class="oKdM2c ZZyype"><div id="h.36661f9bbf8cf0a8_5" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Thông tin về phần mềm: </span><a class="XqQF9c" href="https://www.st.com/en/development-tools/stm32cubeide.html" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://www.st.com/en/development-tools/stm32cubeide.html</span></a><span class="C9DxTc " style="font-variant: normal;"> </span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Các project: </span><a class="XqQF9c" href="https://github.com/finlandev/Embedded-Systems-Projects" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://github.com/finlandev/Embedded-Systems-Projects</span></a></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">* Tài liệu sưu tầm</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link tải: Đang cập nhật...</span></p></div></div></div></div></div>
+
+      <h3>1. Tổng quan &amp; Ứng dụng</h3>
+      <p>Họ vi điều khiển 32-bit ARM Cortex-M (M0, M3, M4, M7) của STMicroelectronics. Được tin dùng trong thiết bị công nghiệp, điều khiển động cơ/biến tần, robot và đo lường chính xác nhờ tốc độ cao, DMA đa kênh và ngoại vi mạnh mẽ.</p>
+      <div class="mcu-note-box">
+        <strong>Điểm nổi bật:</strong>
+        <ul style="margin:6px 0 0 18px;padding:0;"><li>Hỗ trợ thiết kế cấu hình chân & sinh mã khởi tạo nhanh bằng STM32CubeMX / STM32CubeIDE.</li><li>Ngoại vi công nghiệp đầy đủ: Timer 16/32-bit, Complementary PWM, Encoder Interface, CAN, RS485, Ethernet.</li><li>Dễ dàng chạy hệ điều hành thời gian thực FreeRTOS, giao tiếp Modbus RTU/TCP hoặc lập trình qua STM32duino.</li></ul>
+      </div>
+
+      <h3>2. Một số dòng vi điều khiển phổ biến</h3>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Board / Chip</th>
+              <th>Kiến trúc &amp; Xung nhịp</th>
+              <th>Điện áp</th>
+              <th>Ngoại vi chính</th>
+              <th>Bộ nhớ</th>
+            </tr>
+          </thead>
+          <tbody>
+      <tr>
+        <td><strong>STM32F103C8T6 (Blue Pill)</strong></td>
+        <td>ARM Cortex-M3 (72 MHz)</td>
+        <td><span class="badge">3.3V</span></td>
+        <td>37 GPIO, 2x12-bit ADC, CAN, USB, 3 UART</td>
+        <td><span class="badge badge-accent">64 KB Flash / 20 KB SRAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>STM32F411CEU6 (Black Pill)</strong></td>
+        <td>ARM Cortex-M4 FPU (100 MHz)</td>
+        <td><span class="badge">3.3V</span></td>
+        <td>DSP/FPU, USB OTG, 5 SPI, 3 I2C, SDIO</td>
+        <td><span class="badge badge-accent">512 KB Flash / 128 KB SRAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>STM32F407VGT6</strong></td>
+        <td>ARM Cortex-M4 FPU (168 MHz)</td>
+        <td><span class="badge">3.3V</span></td>
+        <td>Ethernet MAC, 2x CAN, 3x 12-bit ADC, DAC</td>
+        <td><span class="badge badge-accent">1 MB Flash / 192 KB SRAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>STM32H743VIT6</strong></td>
+        <td>ARM Cortex-M7 (480 MHz)</td>
+        <td><span class="badge">3.3V</span></td>
+        <td>FDCAN, 16-bit ADC, LTDC LCD, Ethernet</td>
+        <td><span class="badge badge-accent">2 MB Flash / 1 MB SRAM</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:24px;">3. Kho lưu trữ GitHub hay &amp; đáng tham khảo</h3>
+      <div class="mcu-repo-grid">
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">stm32duino/Arduino_Core_STM32</h4>
+          <p class="mcu-repo-desc">Core STM32 chính thức cho Arduino IDE, hỗ trợ nhanh các dòng STM32F1/F4/L4/H7.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Official • STM32duino</span>
+          <a class="tag-link" href="https://github.com/stm32duino/Arduino_Core_STM32" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">alejoseb/Modbus-STM32-HAL-FreeRTOS</h4>
+          <p class="mcu-repo-desc">Triển khai Modbus RTU & Modbus TCP (Master/Slave) trên nền STM32 Cube HAL và FreeRTOS.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Modbus • FreeRTOS</span>
+          <a class="tag-link" href="https://github.com/alejoseb/Modbus-STM32-HAL-FreeRTOS" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">MaJerle/stm32-usart-uart-dma-rx-tx</h4>
+          <p class="mcu-repo-desc">Mã mẫu chuẩn tối ưu truyền nhận UART/USART tốc độ cao không mất dữ liệu bằng DMA + RingBuffer.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">UART • DMA</span>
+          <a class="tag-link" href="https://github.com/MaJerle/stm32-usart-uart-dma-rx-tx" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">MaJerle/stm32fxxx-hal-libraries</h4>
+          <p class="mcu-repo-desc">Bộ thư viện HAL mở rộng cho STM32F4/F7 (LCD, SDCard, DMA, Button, Delay...).</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">HAL • Libraries</span>
+          <a class="tag-link" href="https://github.com/MaJerle/stm32fxxx-hal-libraries" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">nimaltd/spif</h4>
+          <p class="mcu-repo-desc">Driver giao tiếp bộ nhớ Flash SPI ngoài (W25Qxx, N25Qxx) gọn nhẹ cho STM32 HAL.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">SPI Flash • Driver</span>
+          <a class="tag-link" href="https://github.com/nimaltd/spif" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">stm32-rs/stm32f4xx-hal</h4>
+          <p class="mcu-repo-desc">Thư viện embedded-hal bằng ngôn ngữ Rust dành cho họ STM32F4 (lập trình nhúng an toàn bộ nhớ).</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Rust • Embedded</span>
+          <a class="tag-link" href="https://github.com/stm32-rs/stm32f4xx-hal" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div></div>
     </div>
     <div class="topic-panel" id="topic-3">
       <div class="topic-panel-header">
         <img src="../../assets/images/e1631cd07443.png" alt="PIC">
-        <div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
           <h2>PIC</h2>
+          <a class="tag-link" href="https://www.microchip.com/en-us/products/microcontrollers-and-microprocessors/8-bit-mcus/pic-mcus" target="_blank" rel="noopener">Tài liệu Microchip PIC 8-bit MCUs &nearr;</a>
         </div>
       </div>
-      <div class="legacy-content"><div class="oKdM2c ZZyype"><div id="h.36661f9bbf8cf0a8_11" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Thông tin về phần mềm lập trình: </span><a class="XqQF9c" href="https://www.youtube.com/watch?v=QzqULioL384" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc aw5Odc " style="font-variant: normal; text-decoration: underline;">https://www.youtube.com/watch?v=QzqULioL384</span></a><span class="C9DxTc " style="font-variant: normal;"> </span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">* Tài liệu sưu tầm</span></p><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="C9DxTc " style="font-variant: normal;">Link tải: Đang cập nhật...</span></p></div></div></div></div></div>
+
+      <h3>1. Tổng quan &amp; Ứng dụng</h3>
+      <p>Dòng vi điều khiển 8-bit & 16-bit kinh điển của Microchip (PIC16F, PIC18F, dsPIC). Nổi tiếng với độ bền cao, khả năng chống nhiễu công nghiệp tốt, dải điện áp rộng (2.0V–5.5V) và quy trình phát triển chuẩn với MPLAB X IDE + trình biên dịch XC8.</p>
+      <div class="mcu-note-box">
+        <strong>Điểm nổi bật:</strong>
+        <ul style="margin:6px 0 0 18px;padding:0;"><li>Kiến trúc Harvard ổn định, ít lỗi treo vặt, rất phổ biến trong các mạch điều khiển nguồn, UPS, máy công nghiệp.</li><li>Hỗ trợ cấu hình ngoại vi trực quan bằng MPLAB Code Configurator (MCC) và nạp/debug qua PICkit 3 / PICkit 4 / PICkit 5.</li><li>Dòng PIC18F tích hợp sẵn USB, CAN và đủ tài nguyên chạy Modbus RTU Slave.</li></ul>
+      </div>
+
+      <h3>2. Một số dòng vi điều khiển phổ biến</h3>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Board / Chip</th>
+              <th>Kiến trúc &amp; Xung nhịp</th>
+              <th>Điện áp</th>
+              <th>Ngoại vi chính</th>
+              <th>Bộ nhớ</th>
+            </tr>
+          </thead>
+          <tbody>
+      <tr>
+        <td><strong>PIC16F877A</strong></td>
+        <td>8-bit Mid-Range (20 MHz)</td>
+        <td><span class="badge">2.0–5.5V</span></td>
+        <td>33 I/O, 8 kênh ADC 10-bit, 2 PWM, UART/SPI/I2C</td>
+        <td><span class="badge badge-accent">14 KB Flash / 368 B RAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>PIC16F887</strong></td>
+        <td>8-bit Enhanced (20 MHz)</td>
+        <td><span class="badge">2.0–5.5V</span></td>
+        <td>Tích hợp dao động nội 8 MHz, 14 kênh ADC 10-bit</td>
+        <td><span class="badge badge-accent">14 KB Flash / 368 B RAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>PIC18F4550</strong></td>
+        <td>8-bit High-Perf (48 MHz)</td>
+        <td><span class="badge">2.0–5.5V</span></td>
+        <td>USB 2.0 Full-Speed, 13 kênh ADC, CCP/ECCP PWM</td>
+        <td><span class="badge badge-accent">32 KB Flash / 2 KB RAM</span></td>
+      </tr>
+      <tr>
+        <td><strong>PIC18F4520</strong></td>
+        <td>8-bit High-Perf (40 MHz)</td>
+        <td><span class="badge">2.0–5.5V</span></td>
+        <td>36 I/O, 13 kênh ADC 10-bit, phù hợp điều khiển & Modbus</td>
+        <td><span class="badge badge-accent">32 KB Flash / 1.5 KB RAM</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:24px;">3. Kho lưu trữ GitHub hay &amp; đáng tham khảo</h3>
+      <div class="mcu-repo-grid">
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">atick-faisal/PIC16F877a</h4>
+          <p class="mcu-repo-desc">Tổng hợp bài tập & ví dụ cơ bản cho PIC16F877A với MPLAB X IDE & XC8 (GPIO, Timer, ADC, LCD, UART).</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">PIC16F877A • XC8</span>
+          <a class="tag-link" href="https://github.com/atick-faisal/PIC16F877a" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">WelsTheory/PIC18F4550-TUTORIAL</h4>
+          <p class="mcu-repo-desc">Bộ hướng dẫn và code mẫu thực hành PIC18F4550 (Ngắt, Timer, PWM, I2C, SPI, USB).</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">PIC18F4550 • Tutorial</span>
+          <a class="tag-link" href="https://github.com/WelsTheory/PIC18F4550-TUTORIAL" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">whchoi/Modbus-Slave-for-PIC18F</h4>
+          <p class="mcu-repo-desc">Dự án Modbus RTU Slave hoàn chỉnh cho vi điều khiển PIC18F (PIC18F4520 / PIC18F8722).</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">Modbus • PIC18F</span>
+          <a class="tag-link" href="https://github.com/whchoi/Modbus-Slave-for-PIC18F" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">dsoze1138/MPLABX_pic-as_examples</h4>
+          <p class="mcu-repo-desc">Kho ví dụ chuẩn từ tài liệu Microchip XC8 PIC Assembler trên MPLAB X IDE.</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">MPLAB X • Assembler</span>
+          <a class="tag-link" href="https://github.com/dsoze1138/MPLABX_pic-as_examples" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div>
+      <div class="mcu-repo-card">
+        <div>
+          <h4 class="mcu-repo-name">tocache/Microchip-PIC18F4550</h4>
+          <p class="mcu-repo-desc">Tập hợp các ứng dụng điều khiển thực tế với PIC18F4550 (cảm biến, động cơ, hiển thị).</p>
+        </div>
+        <div class="mcu-repo-foot">
+          <span class="badge">PIC18F • Projects</span>
+          <a class="tag-link" href="https://github.com/tocache/Microchip-PIC18F4550" target="_blank" rel="noopener">Mở GitHub &nearr;</a>
+        </div>
+      </div></div>
     </div></div></div>
           <aside class="toc-sidebar">
             <div class="toc-title">Mục lục trang</div>
