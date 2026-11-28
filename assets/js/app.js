@@ -140,7 +140,7 @@
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightbox-img');
   if (lb && lbImg) {
-    document.querySelectorAll('.legacy-content img.CENy8b, .product-img-wrap img').forEach(function (img) {
+    document.querySelectorAll('.legacy-content img.CENy8b, .product-img-wrap img, .lisp-preview img').forEach(function (img) {
       img.addEventListener('click', function () {
         lbImg.src = img.src;
         lb.classList.add('open');
