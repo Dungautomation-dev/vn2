@@ -102,21 +102,22 @@
   });
 
   // Auto-build Table of Contents across all visible article cards (skip hidden tabs, collapsed accordions, and card-grid titles)
-  var tocList = document.getElementById('toc-list');
-  var mainEl = document.querySelector('main');
-  if (tocList && mainEl) {
-    // Also include accordion headers (.qUO6Ue > .oKdM2c:first-child) that use <p> instead of <h1>/<h2>
+  function rebuildToc() {
+    var tocList = document.getElementById('toc-list');
+    var mainEl = document.querySelector('main');
+    if (!tocList || !mainEl) return;
+    tocList.innerHTML = '';
     var headings = mainEl.querySelectorAll('.article-card h1, .article-card h2, .article-card h3, .qUO6Ue > .oKdM2c:first-child p.zfr3Q:first-of-type, .qUO6Ue > .oKdM2c:first-child small.zfr3Q:first-of-type');
     var seen = new Set();
     var count = 0;
     headings.forEach(function (h, i) {
       if (h.closest('.calc-panel:not(.active)')) return;
-      if (h.closest('.card-grid') || h.closest('.brand-tools-grid')) return;
+      if (h.closest('.topic-panel:not(.active)')) return;
+      if (h.closest('.card-grid') || h.closest('.brand-tools-grid') || h.closest('.topic-tab-grid')) return;
       var qParent = h.closest('.qUO6Ue');
       if (qParent) {
         var firstCol = qParent.querySelector(':scope > .oKdM2c:first-child');
         if (!firstCol || !firstCol.contains(h)) return;
-        // If this accordion header already has an h1/h2/h3, skip its <p>
         if ((h.tagName === 'P' || h.tagName === 'SMALL') && firstCol.querySelector('h1, h2, h3')) return;
       }
       var text = (h.textContent || '').replace(/\s+/g, ' ').trim();
@@ -131,13 +132,30 @@
       tocList.appendChild(li);
       count++;
     });
+    var sidebar = document.querySelector('.toc-sidebar');
+    var layout = document.querySelector('.content-layout');
     if (count < 2) {
-      var sidebar = document.querySelector('.toc-sidebar');
-      var layout = document.querySelector('.content-layout');
       if (sidebar) sidebar.style.display = 'none';
       if (layout) layout.classList.add('no-toc');
+    } else {
+      if (sidebar) sidebar.style.display = '';
+      if (layout) layout.classList.remove('no-toc');
     }
   }
+  rebuildToc();
+
+  // Topic Hub Tabs (PLC, HMI, SCADA, Communication, IoT, Microcontrollers)
+  document.querySelectorAll('.topic-tab-card').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-topic');
+      document.querySelectorAll('.topic-tab-card').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('.topic-panel').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      var panel = document.getElementById(target);
+      if (panel) panel.classList.add('active');
+      rebuildToc();
+    });
+  });
 
   // Image Lightbox
   var lb = document.getElementById('lightbox');

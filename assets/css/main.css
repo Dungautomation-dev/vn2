@@ -877,6 +877,79 @@ img { max-width: 100%; height: auto; }
 .lisp-title { font-family: var(--font-heading); font-size: 14.5px; font-weight: 700; color: var(--color-foreground); margin: 0 0 8px; }
 @media (max-width: 960px) { .lisp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .lisp-grid { grid-template-columns: 1fr; } }
+
+/* Modern Topic Hub (PLC, HMI, SCADA, Communication, IoT, Microcontrollers) */
+.topic-tab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.topic-tab-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color var(--transition), transform var(--transition), background var(--transition);
+}
+.topic-tab-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+.topic-tab-card.active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.topic-tab-logo {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.topic-tab-logo img {
+  max-height: 38px;
+  max-width: 110px;
+  object-fit: contain;
+}
+.topic-tab-name {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-foreground);
+  text-align: center;
+}
+.topic-panel { display: none; }
+.topic-panel.active { display: block; }
+.topic-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+.topic-panel-header img {
+  max-height: 48px;
+  max-width: 140px;
+  object-fit: contain;
+  background: #fff;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.topic-panel-header h2 {
+  margin: 0 !important;
+  font-size: 1.35rem !important;
+}
 .legacy-content .CjVfdc { display: block; width: 100%; }
 .legacy-content .PPhIP, .legacy-content .U26fgb.LRAOtb { display: none !important; }
 .legacy-content .U26fgb.QmpIrf { display: inline-block !important; }
