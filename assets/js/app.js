@@ -106,7 +106,7 @@
   var mainEl = document.querySelector('main');
   if (tocList && mainEl) {
     // Also include accordion headers (.qUO6Ue > .oKdM2c:first-child) that use <p> instead of <h1>/<h2>
-    var headings = mainEl.querySelectorAll('.article-card h1, .article-card h2, .article-card h3, .qUO6Ue > .oKdM2c:first-child p.zfr3Q:first-of-type');
+    var headings = mainEl.querySelectorAll('.article-card h1, .article-card h2, .article-card h3, .qUO6Ue > .oKdM2c:first-child p.zfr3Q:first-of-type, .qUO6Ue > .oKdM2c:first-child small.zfr3Q:first-of-type');
     var seen = new Set();
     var count = 0;
     headings.forEach(function (h, i) {
@@ -117,7 +117,7 @@
         var firstCol = qParent.querySelector(':scope > .oKdM2c:first-child');
         if (!firstCol || !firstCol.contains(h)) return;
         // If this accordion header already has an h1/h2/h3, skip its <p>
-        if (h.tagName === 'P' && firstCol.querySelector('h1, h2, h3')) return;
+        if ((h.tagName === 'P' || h.tagName === 'SMALL') && firstCol.querySelector('h1, h2, h3')) return;
       }
       var text = (h.textContent || '').replace(/\s+/g, ' ').trim();
       if (!text || text.length < 2 || text.length > 90 || seen.has(text)) return;

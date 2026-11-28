@@ -731,10 +731,14 @@ img { max-width: 100%; height: auto; }
 .legacy-content h3.zfr3Q { font-size: 1.05rem !important; }
 .legacy-content .qUO6Ue h1.zfr3Q,
 .legacy-content .qUO6Ue h2.zfr3Q,
-.legacy-content .qUO6Ue h3.zfr3Q {
+.legacy-content .qUO6Ue h3.zfr3Q,
+.legacy-content .qUO6Ue > .oKdM2c:first-child p.zfr3Q,
+.legacy-content .qUO6Ue > .oKdM2c:first-child small.zfr3Q {
   font-size: 1rem !important;
   font-weight: 600 !important;
+  line-height: 1.35 !important;
   margin: 0 !important;
+  padding: 0 !important;
 }
 .legacy-content .puwcIf,
 .legacy-content .Rn3Z1b {
