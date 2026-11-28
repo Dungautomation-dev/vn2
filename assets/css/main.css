@@ -929,6 +929,54 @@ img { max-width: 100%; height: auto; }
   color: var(--color-foreground);
   text-align: center;
 }
+.voltage-tab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.voltage-tab-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--transition);
+}
+.voltage-tab-card:hover {
+  border-color: var(--color-accent);
+  background: var(--color-background);
+}
+.voltage-tab-card.active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.voltage-tab-num {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: var(--color-muted);
+  color: var(--color-secondary);
+}
+.voltage-tab-card.active .voltage-tab-num {
+  background: var(--color-accent);
+  color: #FFFFFF;
+}
+.voltage-tab-title {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-foreground);
+  line-height: 1.35;
+}
 .topic-panel { display: none; }
 .topic-panel.active { display: block; }
 .topic-panel-header {
