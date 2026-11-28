@@ -677,12 +677,15 @@ img { max-width: 100%; height: auto; }
   flex-wrap: wrap !important;
   gap: 16px !important;
   align-items: flex-start !important;
+  justify-content: center !important;
   width: 100% !important;
 }
+.legacy-content .L6cTce-purZT,
+.legacy-content .L6cTce-pSzOP { display: none !important; }
 .legacy-content .jXK9ad { box-sizing: border-box; min-width: 0; }
 .legacy-content .hJDwNd-AhqUyc-II5mzb { flex: 1 1 100%; width: 100%; }
-.legacy-content .hJDwNd-AhqUyc-wNfPc { flex: 1 1 60%; }
-.legacy-content .hJDwNd-AhqUyc-uQSCkd { flex: 1 1 75%; }
+.legacy-content .hJDwNd-AhqUyc-wNfPc { flex: 1 1 100%; }
+.legacy-content .hJDwNd-AhqUyc-uQSCkd { flex: 1 1 100%; }
 .legacy-content .hJDwNd-AhqUyc-c5RTEf { flex: 1 1 calc(50% - 16px); }
 .legacy-content .hJDwNd-AhqUyc-ibL1re { flex: 1 1 calc(33.333% - 16px); }
 .legacy-content .hJDwNd-AhqUyc-R6PoUb { flex: 1 1 calc(25% - 16px); }
