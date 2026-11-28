@@ -518,6 +518,121 @@ img { max-width: 100%; height: auto; }
   background: var(--color-accent-soft);
 }
 
+/* Product Cabinet Grid & Brand Tools Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.product-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(9, 9, 11, 0.08);
+  border-color: var(--color-accent);
+}
+.product-img-wrap {
+  height: 160px;
+  display: grid;
+  place-items: center;
+  background: #FFFFFF;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.product-img-wrap img {
+  max-height: 150px;
+  max-width: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.product-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-foreground);
+  margin: 0 0 12px;
+  text-align: center;
+}
+.product-card .btn { width: 100%; justify-content: center; padding: 8px 12px; font-size: 13px; }
+
+.brand-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.brand-tool-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+.brand-tool-card:hover { transform: translateY(-3px); border-color: var(--color-accent); }
+.brand-logo-box {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  padding: 8px;
+  background: var(--color-background);
+  border-radius: var(--radius-sm);
+}
+.brand-logo-box img { max-height: 46px; max-width: 180px; object-fit: contain; }
+
+.formula-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--color-muted);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 13.5px;
+  color: var(--color-secondary);
+}
+.formula-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-foreground);
+  margin-bottom: 4px;
+}
+.yt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+}
+.yt-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-card);
+}
+.yt-card .yt-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #09090B; }
+.yt-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-card .yt-title { padding: 10px 14px; font-size: 13.5px; font-weight: 600; color: var(--color-foreground); }
+
+@media (max-width: 960px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand-tools-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .product-grid, .yt-grid { grid-template-columns: 1fr; }
+}
+
 /* 3-Column Intro Grid on Homepage */
 .home-intro-grid {
   display: grid;
@@ -611,9 +726,23 @@ img { max-width: 100%; height: auto; }
 .legacy-content h1.zfr3Q, .legacy-content h2.zfr3Q, .legacy-content h3.zfr3Q {
   font-family: var(--font-heading) !important; color: var(--color-foreground); margin: 14px 0 8px !important; line-height: 1.35 !important;
 }
-.legacy-content h1.zfr3Q { font-size: 1.45rem !important; }
-.legacy-content h2.zfr3Q { font-size: 1.22rem !important; }
-.legacy-content h3.zfr3Q { font-size: 1.06rem !important; }
+.legacy-content h1.zfr3Q { font-size: 1.4rem !important; }
+.legacy-content h2.zfr3Q { font-size: 1.2rem !important; }
+.legacy-content h3.zfr3Q { font-size: 1.05rem !important; }
+.legacy-content .qUO6Ue h1.zfr3Q,
+.legacy-content .qUO6Ue h2.zfr3Q,
+.legacy-content .qUO6Ue h3.zfr3Q {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+}
+.legacy-content .puwcIf,
+.legacy-content .Rn3Z1b {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  font-family: var(--font-heading) !important;
+  color: var(--color-foreground) !important;
+}
 .legacy-content p.zfr3Q, .legacy-content li.TYR86d, .legacy-content span.C9DxTc {
   font-family: var(--font-body) !important; color: var(--color-foreground); line-height: 1.65 !important;
 }

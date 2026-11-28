@@ -90,45 +90,39 @@
         <div class="content-layout">
           <div>
   <div class="article-card" style="margin-bottom:24px;">
-    <h2 style="margin-top:0;color:var(--bg-navy);">Bộ Công Cụ Tính Toán Kỹ Thuật Trực Tuyến</h2>
-    <p style="color:var(--text-muted);margin-bottom:18px;">Chạy trực tiếp trên trình duyệt — hỗ trợ kỹ sư tra cứu nhanh thông số thiết kế tủ điện & động cơ.</p>
+    <h2 style="margin-top:0;">Bộ Công Cụ Tính Toán Kỹ Thuật Điện (Kèm Công Thức)</h2>
+    <p style="color:var(--color-muted-foreground);margin-bottom:18px;">Tính toán nhanh thông số động cơ, dòng điện, tiết diện cáp, thiết bị đóng cắt, tụ bù và quy đổi tín hiệu Analog công nghiệp.</p>
     <div class="calc-tabs">
-      <button class="calc-tab active" data-tab="tab-motor">1. Chọn Động Cơ (Gốc)</button>
-      <button class="calc-tab" data-tab="tab-cable">2. Chọn Dây Dẫn & Sụt Áp</button>
-      <button class="calc-tab" data-tab="tab-breaker">3. Chọn MCB / MCCB / Contactor</button>
-      <button class="calc-tab" data-tab="tab-cap">4. Tính Tụ Bù cosφ</button>
-      <button class="calc-tab" data-tab="tab-unit">5. Quy Đổi kW / HP / kVA</button>
+      <button class="calc-tab active" data-tab="tab-motor">1. Tính Động Cơ</button>
+      <button class="calc-tab" data-tab="tab-basic">2. Tính Dòng, Công Suất &amp; Analog</button>
+      <button class="calc-tab" data-tab="tab-cable">3. Chọn Dây Dẫn &amp; Sụt Áp</button>
+      <button class="calc-tab" data-tab="tab-breaker">4. Chọn MCB / MCCB / Contactor</button>
+      <button class="calc-tab" data-tab="tab-cap">5. Tính Tụ Bù cosφ</button>
     </div>
 
     <div class="calc-panel active" id="tab-motor">
-      <h3 style="margin:0 0 10px;font-size:1.05rem;">Tính động cơ 3 pha</h3>
-      <div class="doc-table-wrap" style="margin-bottom:18px;">
+      <h3 style="margin:0 0 10px;font-size:1.05rem;">Tính động cơ 3 pha &amp; 1 pha</h3>
+      <div class="doc-table-wrap" style="margin-bottom:14px;">
         <table class="doc-table">
-          <thead><tr><th>P (kW)</th><th>U (V)</th><th>Cosφ</th><th>Hiệu suất (%)</th><th>Idm (A)</th><th>Contactor (A)</th><th>Rơ le nhiệt (A)</th><th>Dây (mm²)</th></tr></thead>
+          <thead><tr><th>Loại</th><th>P (kW)</th><th>U (V)</th><th>Cosφ</th><th>Hiệu suất (%)</th><th>Idm (A)</th><th>Contactor (A)</th><th>Rơ le nhiệt (A)</th><th>Dây (mm²)</th></tr></thead>
           <tbody>
             <tr>
-              <td><input id="m-p3" type="number" value="11" step="0.5" style="width:76px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
-              <td><input id="m-u3" type="number" value="380" style="width:76px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
-              <td><input id="m-cos3" type="number" value="0.8" step="0.01" style="width:76px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
-              <td><input id="m-eff3" type="number" value="90" style="width:76px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
+              <td><strong>3 Pha</strong></td>
+              <td><input id="m-p3" type="number" value="11" step="0.5" style="width:70px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
+              <td><input id="m-u3" type="number" value="380" style="width:70px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
+              <td><input id="m-cos3" type="number" value="0.8" step="0.01" style="width:70px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
+              <td><input id="m-eff3" type="number" value="90" style="width:70px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
               <td><strong id="m-idm3">-</strong></td>
               <td><strong id="m-ct3">-</strong></td>
               <td><strong id="m-rln3">-</strong></td>
               <td><strong id="m-wire3">-</strong></td>
             </tr>
-          </tbody>
-        </table>
-      </div>
-      <h3 style="margin:0 0 10px;font-size:1.05rem;">Tính động cơ 1 pha</h3>
-      <div class="doc-table-wrap" style="margin-bottom:18px;">
-        <table class="doc-table">
-          <thead><tr><th>P (kW)</th><th>U (V)</th><th>Cosφ</th><th>Hiệu suất (%)</th><th>Idm (A)</th><th>Contactor (A)</th><th>Rơ le nhiệt (A)</th><th>Dây (mm²)</th></tr></thead>
-          <tbody>
             <tr>
-              <td><input id="m-p1" type="number" value="1.5" step="0.1" style="width:76px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
-              <td><input id="m-u1" type="number" value="220" style="width:76px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
-              <td><input id="m-cos1" type="number" value="0.9" step="0.01" style="width:76px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
-              <td><input id="m-eff1" type="number" value="95" style="width:76px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
+              <td><strong>1 Pha</strong></td>
+              <td><input id="m-p1" type="number" value="1.5" step="0.1" style="width:70px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
+              <td><input id="m-u1" type="number" value="220" style="width:70px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
+              <td><input id="m-cos1" type="number" value="0.9" step="0.01" style="width:70px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
+              <td><input id="m-eff1" type="number" value="95" style="width:70px;padding:6px;border:1px solid var(--color-border-strong);border-radius:4px;text-align:center;"></td>
               <td><strong id="m-idm1">-</strong></td>
               <td><strong id="m-ct1">-</strong></td>
               <td><strong id="m-rln1">-</strong></td>
@@ -137,24 +131,39 @@
           </tbody>
         </table>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="calcMotor()">Tính toán</button>
-        <button class="btn btn-accent" onclick="calcStarDelta()">Khởi động Sao – Tam Giác</button>
+      <button class="btn btn-primary" onclick="calcMotor()">Tính toán thông số</button>
+      <div class="formula-box">
+        <div class="formula-code">3 Pha: I_dm = (P × 1000) / (√3 × U × cosφ × η) &nbsp;|&nbsp; 1 Pha: I_dm = (P × 1000) / (U × cosφ × η)</div>
+        <div>Trong đó: Contactor chọn ≥ 1.5 × I_dm; Rơ-le nhiệt đặt ≈ 1.1 × I_dm; Tiết diện dây đồng sơ bộ theo mật độ dòng J ≈ 6 A/mm².</div>
       </div>
-      <div id="sd-panel" class="calc-result" style="display:none;margin-top:16px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <strong>Thông số Khởi động Sao – Tam Giác (Idm = <span id="sd-idm"></span> A)</strong>
-          <button class="icon-btn" onclick="document.getElementById('sd-panel').style.display='none'">Đóng</button>
-        </div>
-        <table class="doc-table">
-          <thead><tr><th>Thiết bị</th><th>Giá trị chọn</th></tr></thead>
-          <tbody>
-            <tr><td>Main Contactor</td><td id="sd-main"></td></tr>
-            <tr><td>Delta Contactor</td><td id="sd-delta"></td></tr>
-            <tr><td>Star Contactor</td><td id="sd-star"></td></tr>
-            <tr><td>Rơ le nhiệt trong dải</td><td id="sd-rln"></td></tr>
-          </tbody>
-        </table>
+    </div>
+
+    <div class="calc-panel" id="tab-basic">
+      <h3 style="margin:0 0 10px;font-size:1.05rem;">Tính Dòng điện, Công suất (kW / kVA / kVAr / HP)</h3>
+      <div class="calc-grid">
+        <div class="form-group"><label>Hệ thống điện</label><select id="be-phase"><option value="3">3 Pha (380V)</option><option value="1">1 Pha (220V)</option></select></div>
+        <div class="form-group"><label>Công suất P (kW)</label><input id="be-kw" type="number" value="22" step="0.5"></div>
+        <div class="form-group"><label>Điện áp U (V)</label><input id="be-u" type="number" value="380"></div>
+        <div class="form-group"><label>cosφ / Hiệu suất (%)</label><div style="display:flex;gap:6px;"><input id="be-cos" type="number" value="0.85" step="0.01"><input id="be-eff" type="number" value="92"></div></div>
+      </div>
+      <button class="btn btn-primary" onclick="calcBasicElec()">Tính công suất &amp; dòng điện</button>
+      <div class="calc-result" id="be-res">Nhập thông số và bấm <strong>Tính công suất &amp; dòng điện</strong>.</div>
+      <div class="formula-box" style="margin-bottom:22px;">
+        <div class="formula-code">S (kVA) = P / cosφ &nbsp;|&nbsp; Q (kVAr) = √(S² − P²) &nbsp;|&nbsp; 1 HP ≈ 0.7457 kW</div>
+        <div>Giúp quy đổi nhanh giữa công suất tác dụng (kW), công suất biểu kiến (kVA) để chọn máy biến áp, máy phát và dòng định mức.</div>
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:1.05rem;">Quy đổi tín hiệu Analog PLC (4–20mA / 0–10V)</h3>
+      <div class="calc-grid">
+        <div class="form-group"><label>Dải tín hiệu Min / Max</label><div style="display:flex;gap:6px;"><input id="an-smin" type="number" value="4"><input id="an-smax" type="number" value="20"></div></div>
+        <div class="form-group"><label>Thang đo vật lý Min / Max</label><div style="display:flex;gap:6px;"><input id="an-emin" type="number" value="0"><input id="an-emax" type="number" value="10"></div></div>
+        <div class="form-group"><label>Giá trị đọc thực tế (mA / V)</label><input id="an-val" type="number" value="12" step="0.1"></div>
+      </div>
+      <button class="btn btn-accent" onclick="calcAnalog()">Quy đổi Analog</button>
+      <div class="calc-result" id="an-res">Nhập giá trị đo và bấm <strong>Quy đổi Analog</strong>.</div>
+      <div class="formula-box">
+        <div class="formula-code">Y = ((X − X_min) / (X_max − X_min)) × (Y_max − Y_min) + Y_min</div>
+        <div>Công thức tuyến tính chuẩn dùng cho hàm <code>NORM_X</code> + <code>SCALE_X</code> trong PLC Siemens / Mitsubishi đọc cảm biến áp suất, nhiệt độ, mực nước.</div>
       </div>
     </div>
 
@@ -167,6 +176,10 @@
       </div>
       <button class="btn btn-primary" onclick="calcCable()">Tính tiết diện dây</button>
       <div class="calc-result" id="c-res">Nhập thông số và bấm <strong>Tính tiết diện dây</strong>.</div>
+      <div class="formula-box">
+        <div class="formula-code">3 Pha: ΔU = (√3 × I × L × ρ × cosφ) / S &nbsp;|&nbsp; 1 Pha: ΔU = (2 × I × L × ρ × cosφ) / S</div>
+        <div>Với ρ_Cu = 0.0175 Ω·mm²/m. Tiêu chuẩn thiết kế yêu cầu sụt áp nhánh động lực ΔU/U ≤ 3% (chiếu sáng ≤ 3%–5%) và dòng cho phép I_cp ≥ 1.15 × I_tải.</div>
+      </div>
     </div>
 
     <div class="calc-panel" id="tab-breaker">
@@ -177,6 +190,10 @@
       </div>
       <button class="btn btn-primary" onclick="calcBreaker()">Tra thiết bị đóng cắt</button>
       <div class="calc-result" id="b-res">Nhập thông số và bấm <strong>Tra thiết bị đóng cắt</strong>.</div>
+      <div class="formula-box">
+        <div class="formula-code">I_cb ≥ k × I_tải &nbsp;(k = 1.5 cho Động cơ DOL; k = 1.25 cho Tải thuần trở)</div>
+        <div>Chọn MCB (≤ 63A) hoặc MCCB (&gt; 63A) theo cấp dòng tiêu chuẩn IEC; Contactor AC-3 chọn ≥ 1.15 × I_tải.</div>
+      </div>
     </div>
 
     <div class="calc-panel" id="tab-cap">
@@ -187,18 +204,46 @@
       </div>
       <button class="btn btn-primary" onclick="calcCapacitor()">Tính dung lượng tụ bù</button>
       <div class="calc-result" id="k-res">Nhập thông số và bấm <strong>Tính dung lượng tụ bù</strong>.</div>
-    </div>
-
-    <div class="calc-panel" id="tab-unit">
-      <div class="calc-grid">
-        <div class="form-group"><label>Giá trị</label><input id="u-val" type="number" value="7.5" step="0.1"></div>
-        <div class="form-group"><label>Đơn vị nguồn</label><select id="u-from"><option value="kw">kW</option><option value="hp">HP (Mã lực)</option><option value="kva">kVA</option></select></div>
+      <div class="formula-box">
+        <div class="formula-code">Q_c (kVAr) = P × (tan φ₁ − tan φ₂) = P × (tan(arccos(cosφ₁)) − tan(arccos(cosφ₂)))</div>
+        <div>Bù hệ số công suất lên ≥ 0.90–0.95 giúp tránh bị phạt tiền công suất phản kháng của EVN và giảm tổn thất trên dây dẫn, máy biến áp.</div>
       </div>
-      <button class="btn btn-primary" onclick="calcConvert()">Quy đổi nhanh</button>
-      <div class="calc-result" id="u-res">Nhập giá trị và bấm <strong>Quy đổi nhanh</strong>.</div>
     </div>
   </div>
-  <div class="article-card legacy-content"><section id="h.3a5746a731d974dc_7" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-uQSCkd Ft7HRd-AhqUyc-uQSCkd purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.3a5746a731d974dc_4" class="hJDwNd-AhqUyc-uQSCkd Ft7HRd-AhqUyc-uQSCkd jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe" role="main" tabindex="0"><p  dir="ltr" class="zfr3Q CDt4Ke " style=""><span class="ZA9Nm C9DxTc " style="font-family: Bitter, Arial; font-weight: 700; vertical-align: baseline;">TÍNH CHỌN THIẾT BỊ CHO ĐỘNG CƠ</span></p></div></div></div></div></div></div></div></div></div></section><section id="h.54dcf41a119e2430_572" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-c5RTEf Ft7HRd-AhqUyc-c5RTEf purZT-AhqUyc-c5RTEf ZcASvf-AhqUyc-c5RTEf pSzOP-AhqUyc-c5RTEf Ktthjf-AhqUyc-c5RTEf JNdkSc SQVYQc yYI8W HQwdzb"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.54dcf41a119e2430_756" class="hJDwNd-AhqUyc-c5RTEf Ft7HRd-AhqUyc-c5RTEf purZT-AhqUyc-c5RTEf ZcASvf-AhqUyc-c5RTEf pSzOP-AhqUyc-c5RTEf Ktthjf-AhqUyc-c5RTEf jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd baZpAe"><div class="t3iYD"><img src="../../assets/images/2b56a38a056d.png" class="CENy8b" role="img"></div></div></div></div></div><div class="oKdM2c ZZyype"><div id="h.54dcf41a119e2430_760" class="hJDwNd-AhqUyc-c5RTEf Ft7HRd-AhqUyc-c5RTEf purZT-AhqUyc-c5RTEf ZcASvf-AhqUyc-c5RTEf pSzOP-AhqUyc-c5RTEf Ktthjf-AhqUyc-c5RTEf jXK9ad D2fZ2 zu5uec wHaque g5GTcb QaN0Zc QjXeod"><div class="jXK9ad-SmKAyb"><div class="tyJCtd baZpAe"><div class="t3iYD"><img src="../../assets/images/61c508929784.jpg" class="CENy8b" role="img"></div></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-Clt0zb Ft7HRd-AhqUyc-Clt0zb purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.2f16c5aa204b91db_0" class="hJDwNd-AhqUyc-Clt0zb Ft7HRd-AhqUyc-Clt0zb jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd OWlOyc baZpAe"><div jscontroller="VYKRW" jsaction="rcuQ6b:rcuQ6b;"><div class="WIdY2d M1aSXe"><div jsname="WXxXjd" style="padding-top: 64.2191142191%"></div><div class="YMEQtf"></div></div></div></div></div></div></div></div></div></div></div></div></section><section id="h.2fad256ea9f8b724_109" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc yYI8W HQwdzb"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.2fad256ea9f8b724_112" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><div id="h.kfh0zr4u49je" class="Ap4VC yMxPgf  aP9Z7e"></div><h1 id="h.kfh0zr4u49je_l" dir="ltr" class="zfr3Q duRjpb CDt4Ke " style="text-align: left;"><div jscontroller="Ae65rd" jsaction="touchstart:UrsOsc; click:KjsqPd; focusout:QZoaZ; mouseover:y0pDld; mouseout:dq0hvd;fv1Rjc:jbFSOd;CrfLRd:SzACGe;" class="CjVfdc"><div class="PPhIP rviiZ" jsname="haAclf"><div role="presentation" class="U26fgb mUbCce fKz7Od LRAOtb Znu9nd M9Bg4d" jscontroller="mxS5xe" jsaction="click:cOuCgd; mousedown:UX7yZ; mouseup:lbsD7e; mouseenter:tfO1Yc; mouseleave:JywGue; focus:AHmuwe; blur:O22p3e; contextmenu:mg9Pef;" jsshadow aria-describedby="h.kfh0zr4u49je_l" aria-label="Copy heading link" aria-disabled="false" data-tooltip="Copy heading link" aria-hidden="true" data-tooltip-position="top" data-tooltip-vertical-offset="12" data-tooltip-horizontal-offset="0"><a class="FKF6mc TpQm9d" href="#h.kfh0zr4u49je" aria-label="Copy heading link" jsname="hiK3ld" role="button" aria-describedby="h.kfh0zr4u49je_l"><div class="VTBa7b MbhUzd" jsname="ksKsZd"></div><span jsslot class="xjKiLb"><span class="Ce1Y1c" style="top: -11px"><svg class="OUGEr QdAdhf" width="22px" height="22px" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></span></span></a></div></div><span class="KB0Tx C9DxTc " style="font-family: Bitter, Arial; font-weight: 700; vertical-align: baseline;">TIA SELECTION TOOL – PHẦN MỀM SIEMENS CHỌN CẤU HÌNH PLC ONLINE</span></div></h1></div></div></div></div><div class="oKdM2c ZZyype"><div id="h.2fad256ea9f8b724_114" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style="text-align: left;"><span class="C9DxTc " style="">Online: </span><a class="XqQF9c" href="https://tiaselectiontool.siemens.com/#/Start" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc " style="color: #ff0000; font-variant: normal; text-decoration: underline;">Truy cập ngay</span></a></p><p  dir="ltr" class="zfr3Q CDt4Ke " style="text-align: left;"><span class="C9DxTc " style="">Download</span><span class="C9DxTc " style="font-variant: normal;">: </span><a class="XqQF9c" href="https://siemens-vietnam.vn/phan-mem-lap-trinh/" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc " style="color: #ff0000; font-variant: normal; text-decoration: underline;">Truy cập ngay</span></a></p></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-c5RTEf Ft7HRd-AhqUyc-c5RTEf purZT-AhqUyc-c5RTEf ZcASvf-AhqUyc-c5RTEf pSzOP-AhqUyc-c5RTEf Ktthjf-AhqUyc-c5RTEf JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.2fad256ea9f8b724_117" class="hJDwNd-AhqUyc-c5RTEf Ft7HRd-AhqUyc-c5RTEf purZT-AhqUyc-c5RTEf ZcASvf-AhqUyc-c5RTEf pSzOP-AhqUyc-c5RTEf Ktthjf-AhqUyc-c5RTEf jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd baZpAe"><div class="t3iYD"><img src="../../assets/images/74118c72a116.png" class="CENy8b" role="img"></div></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-ibL1re Ft7HRd-AhqUyc-ibL1re JNdkSc SQVYQc L6cTce-purZT L6cTce-pSzOP"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"></div></div></div></div></div></section><section id="h.2fad256ea9f8b724_122" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc yYI8W HQwdzb"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.2fad256ea9f8b724_125" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><div id="h.ruu95gm5jagy" class="Ap4VC yMxPgf  aP9Z7e"></div><h1 id="h.ruu95gm5jagy_l" dir="ltr" class="zfr3Q duRjpb CDt4Ke " style="text-align: left;"><div jscontroller="Ae65rd" jsaction="touchstart:UrsOsc; click:KjsqPd; focusout:QZoaZ; mouseover:y0pDld; mouseout:dq0hvd;fv1Rjc:jbFSOd;CrfLRd:SzACGe;" class="CjVfdc"><div class="PPhIP rviiZ" jsname="haAclf"><div role="presentation" class="U26fgb mUbCce fKz7Od LRAOtb Znu9nd M9Bg4d" jscontroller="mxS5xe" jsaction="click:cOuCgd; mousedown:UX7yZ; mouseup:lbsD7e; mouseenter:tfO1Yc; mouseleave:JywGue; focus:AHmuwe; blur:O22p3e; contextmenu:mg9Pef;" jsshadow aria-describedby="h.ruu95gm5jagy_l" aria-label="Copy heading link" aria-disabled="false" data-tooltip="Copy heading link" aria-hidden="true" data-tooltip-position="top" data-tooltip-vertical-offset="12" data-tooltip-horizontal-offset="0"><a class="FKF6mc TpQm9d" href="#h.ruu95gm5jagy" aria-label="Copy heading link" jsname="hiK3ld" role="button" aria-describedby="h.ruu95gm5jagy_l"><div class="VTBa7b MbhUzd" jsname="ksKsZd"></div><span jsslot class="xjKiLb"><span class="Ce1Y1c" style="top: -11px"><svg class="OUGEr QdAdhf" width="22px" height="22px" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></span></span></a></div></div><span class="KB0Tx C9DxTc " style="font-family: Bitter, Arial; font-weight: 700; vertical-align: baseline;">FA Integrated Selection Tool</span><span class="KB0Tx C9DxTc " style="font-family: Bitter, Arial; font-variant: normal; font-weight: 700; vertical-align: baseline;"> – PHẦN MỀM </span><span class="KB0Tx C9DxTc " style="font-family: Bitter, Arial; font-weight: 700; vertical-align: baseline;">MITSUBISHI</span><span class="KB0Tx C9DxTc " style="font-family: Bitter, Arial; font-variant: normal; font-weight: 700; vertical-align: baseline;"> CHỌN CẤU HÌNH PLC ONLINE </span></div></h1></div></div></div></div><div class="oKdM2c ZZyype"><div id="h.2fad256ea9f8b724_127" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style="text-align: left;"><span class="C9DxTc " style="font-variant: normal;">Online: </span><a class="XqQF9c" href="https://www.mitsubishielectric.com/fa/products/select/index.html" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc " style="color: #ff0000; font-variant: normal; text-decoration: underline;">Truy cập ngay</span></a></p></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-c5RTEf Ft7HRd-AhqUyc-c5RTEf purZT-AhqUyc-c5RTEf ZcASvf-AhqUyc-c5RTEf pSzOP-AhqUyc-c5RTEf Ktthjf-AhqUyc-c5RTEf JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.2fad256ea9f8b724_130" class="hJDwNd-AhqUyc-c5RTEf Ft7HRd-AhqUyc-c5RTEf purZT-AhqUyc-c5RTEf ZcASvf-AhqUyc-c5RTEf pSzOP-AhqUyc-c5RTEf Ktthjf-AhqUyc-c5RTEf jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd baZpAe"><div class="t3iYD"><img src="../../assets/images/65a2cef21303.png" class="CENy8b" role="img"></div></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-ibL1re Ft7HRd-AhqUyc-ibL1re JNdkSc SQVYQc L6cTce-purZT L6cTce-pSzOP"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"></div></div></div></div></div></section><section id="h.2fad256ea9f8b724_99" class="yaqOZd"><div class="IFuOkc"></div><div class="mYVXT"><div class="LS81yb VICjCf j5pSsc db35Fc" tabindex="-1"><div class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb purZT-AhqUyc-II5mzb ZcASvf-AhqUyc-II5mzb pSzOP-AhqUyc-qWD73c Ktthjf-AhqUyc-qWD73c JNdkSc SQVYQc yYI8W HQwdzb"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.2fad256ea9f8b724_105" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><div id="h.ocxkvq4bymga" class="Ap4VC yMxPgf  aP9Z7e"></div><h1 id="h.ocxkvq4bymga_l" dir="ltr" class="zfr3Q duRjpb CDt4Ke " style="text-align: left;"><div jscontroller="Ae65rd" jsaction="touchstart:UrsOsc; click:KjsqPd; focusout:QZoaZ; mouseover:y0pDld; mouseout:dq0hvd;fv1Rjc:jbFSOd;CrfLRd:SzACGe;" class="CjVfdc"><div class="PPhIP rviiZ" jsname="haAclf"><div role="presentation" class="U26fgb mUbCce fKz7Od LRAOtb Znu9nd M9Bg4d" jscontroller="mxS5xe" jsaction="click:cOuCgd; mousedown:UX7yZ; mouseup:lbsD7e; mouseenter:tfO1Yc; mouseleave:JywGue; focus:AHmuwe; blur:O22p3e; contextmenu:mg9Pef;" jsshadow aria-describedby="h.ocxkvq4bymga_l" aria-label="Copy heading link" aria-disabled="false" data-tooltip="Copy heading link" aria-hidden="true" data-tooltip-position="top" data-tooltip-vertical-offset="12" data-tooltip-horizontal-offset="0"><a class="FKF6mc TpQm9d" href="#h.ocxkvq4bymga" aria-label="Copy heading link" jsname="hiK3ld" role="button" aria-describedby="h.ocxkvq4bymga_l"><div class="VTBa7b MbhUzd" jsname="ksKsZd"></div><span jsslot class="xjKiLb"><span class="Ce1Y1c" style="top: -11px"><svg class="OUGEr QdAdhf" width="22px" height="22px" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M0 0h24v24H0z" fill="none"/><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg></span></span></a></div></div><span class="KB0Tx C9DxTc " style="font-family: Bitter, Arial; font-weight: 700; vertical-align: baseline;">TÍNH CHỌN THIẾT BỊ SCHNEIDER</span></div></h1></div></div></div></div><div class="oKdM2c ZZyype"><div id="h.2fad256ea9f8b724_107" class="hJDwNd-AhqUyc-OwsYgb Ft7HRd-AhqUyc-OwsYgb jXK9ad D2fZ2 zu5uec wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd mGzaTb Depvyb baZpAe"><p  dir="ltr" class="zfr3Q CDt4Ke " style="text-align: left;"><span class="C9DxTc " style="">Online: </span><a class="XqQF9c" href="https://www.se.com/vn/vi/work/support/product-selector/" target="_blank" style="color: inherit; text-decoration: none;"><span class="C9DxTc " style="color: #ff0000; text-decoration: underline;">Truy cập ngay</span></a></p></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-c5RTEf Ft7HRd-AhqUyc-c5RTEf purZT-AhqUyc-c5RTEf ZcASvf-AhqUyc-c5RTEf pSzOP-AhqUyc-c5RTEf Ktthjf-AhqUyc-c5RTEf JNdkSc SQVYQc"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"><div class="oKdM2c ZZyype Kzv0Me"><div id="h.2fad256ea9f8b724_108" class="hJDwNd-AhqUyc-c5RTEf Ft7HRd-AhqUyc-c5RTEf purZT-AhqUyc-c5RTEf ZcASvf-AhqUyc-c5RTEf pSzOP-AhqUyc-c5RTEf Ktthjf-AhqUyc-c5RTEf jXK9ad D2fZ2 zu5uec OjCsFc dmUFtb wHaque g5GTcb"><div class="jXK9ad-SmKAyb"><div class="tyJCtd baZpAe"><div class="t3iYD"><img src="../../assets/images/6d57674a9a24.png" class="CENy8b" role="img"></div></div></div></div></div></div></div></div><div class="hJDwNd-AhqUyc-ibL1re Ft7HRd-AhqUyc-ibL1re JNdkSc SQVYQc L6cTce-purZT L6cTce-pSzOP"><div class="JNdkSc-SmKAyb LkDMRd"><div class="" jscontroller="sGwD4d" jsaction="zXBUYb:zTPCnb;zQF9Uc:Qxe3nd;" jsname="F57UId"></div></div></div></div></div></section></div></div>
+
+  <div class="article-card">
+    <h2 style="margin-top:0;">Công Cụ Chọn Cấu Hình Chính Hãng (Online)</h2>
+    <p style="color:var(--color-muted-foreground);margin-bottom:8px;">Liên kết trực tiếp tới bộ công cụ cấu hình phần cứng PLC, biến tần và thiết bị đóng cắt của các hãng lớn.</p>
+    <div class="brand-tools-grid">
+      <div class="brand-tool-card">
+        <div>
+          <div class="brand-logo-box"><img src="../../assets/images/74118c72a116.png" alt="Siemens"></div>
+          <h3 style="margin:0 0 6px;font-size:1rem;">TIA Selection Tool</h3>
+          <p style="font-size:13.5px;color:var(--color-muted-foreground);margin:0 0 14px;">Phần mềm chọn cấu hình PLC S7-1200/1500, HMI, Switch &amp; nguồn Siemens.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-primary" style="padding:7px 12px;font-size:13px;" href="https://tiaselectiontool.siemens.com/#/Start" target="_blank" rel="noopener">Mở Online &nearr;</a>
+          <a class="btn btn-outline" style="padding:7px 12px;font-size:13px;" href="https://siemens-vietnam.vn/phan-mem-lap-trinh/" target="_blank" rel="noopener">Tải về &nearr;</a>
+        </div>
+      </div>
+      <div class="brand-tool-card">
+        <div>
+          <div class="brand-logo-box"><img src="../../assets/images/65a2cef21303.png" alt="Mitsubishi Electric"></div>
+          <h3 style="margin:0 0 6px;font-size:1rem;">FA Integrated Selection Tool</h3>
+          <p style="font-size:13.5px;color:var(--color-muted-foreground);margin:0 0 14px;">Công cụ chọn nhanh PLC FX/Q, Servo, Biến tần và thiết bị Mitsubishi Electric.</p>
+        </div>
+        <a class="btn btn-primary" style="padding:7px 12px;font-size:13px;align-self:flex-start;" href="https://www.mitsubishielectric.com/fa/products/select/index.html" target="_blank" rel="noopener">Truy cập ngay &nearr;</a>
+      </div>
+      <div class="brand-tool-card">
+        <div>
+          <div class="brand-logo-box"><img src="../../assets/images/6d57674a9a24.png" alt="Schneider Electric"></div>
+          <h3 style="margin:0 0 6px;font-size:1rem;">Schneider Product Selector</h3>
+          <p style="font-size:13.5px;color:var(--color-muted-foreground);margin:0 0 14px;">Tra cứu và chọn nhanh MCB, MCCB, ACB, Contactor &amp; Relay Schneider Electric.</p>
+        </div>
+        <a class="btn btn-primary" style="padding:7px 12px;font-size:13px;align-self:flex-start;" href="https://www.se.com/vn/vi/work/support/product-selector/" target="_blank" rel="noopener">Truy cập ngay &nearr;</a>
+      </div>
+    </div>
+  </div></div>
           <aside class="toc-sidebar">
             <div class="toc-title">Mục lục trang</div>
             <ul class="toc-list" id="toc-list"></ul>

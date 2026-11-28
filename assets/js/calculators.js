@@ -1,5 +1,4 @@
 (function () {
-  // Calculator Tabs
   document.querySelectorAll('.calc-tab').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var target = btn.getAttribute('data-tab');
@@ -11,7 +10,6 @@
     });
   });
 
-  // 0. Native Motor Selection Tool (3-phase, 1-phase & Star-Delta)
   function roundCable(i) {
     var sizes = [2.5, 4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240];
     for (var k = 0; k < sizes.length; k++) {
@@ -20,12 +18,13 @@
     return '>240';
   }
 
+  // 1. Motor Selection (3P & 1P)
   window.calcMotor = function () {
     var p3 = parseFloat(document.getElementById('m-p3').value) || 0;
     var u3 = parseFloat(document.getElementById('m-u3').value) || 380;
     var cos3 = parseFloat(document.getElementById('m-cos3').value) || 0.8;
     var eff3 = (parseFloat(document.getElementById('m-eff3').value) || 90) / 100;
-    var idm3 = (p3 * 1000) / (1.732 * u3 * cos3 * eff3);
+    var idm3 = (p3 * 1000) / (Math.sqrt(3) * u3 * cos3 * eff3);
 
     document.getElementById('m-idm3').textContent = idm3.toFixed(2);
     document.getElementById('m-ct3').textContent = (idm3 * 1.5).toFixed(1);
@@ -44,26 +43,41 @@
     document.getElementById('m-wire1').textContent = roundCable(idm1 / 6);
   };
 
-  window.calcStarDelta = function () {
-    var idm = parseFloat(document.getElementById('m-idm3').textContent);
-    if (!idm) {
-      window.calcMotor();
-      idm = parseFloat(document.getElementById('m-idm3').textContent);
-    }
-    var main = idm;
-    var delta = idm;
-    var star = idm * 0.58;
-    var rlnMin = 1.1 * idm / 2;
-    var rlnMax = 1.3 * idm / 2;
-    document.getElementById('sd-idm').textContent = idm.toFixed(2);
-    document.getElementById('sd-main').textContent = main.toFixed(1) + ' A';
-    document.getElementById('sd-delta').textContent = delta.toFixed(1) + ' A';
-    document.getElementById('sd-star').textContent = star.toFixed(1) + ' A';
-    document.getElementById('sd-rln').textContent = rlnMin.toFixed(1) + ' → ' + rlnMax.toFixed(1) + ' A';
-    document.getElementById('sd-panel').style.display = 'block';
+  // 2. Basic Electrical & Analog Scaling (inspired by thietketudien.vn/cong-cu#co-ban)
+  window.calcBasicElec = function () {
+    var phase = document.getElementById('be-phase').value;
+    var pKw = parseFloat(document.getElementById('be-kw').value) || 0;
+    var u = parseFloat(document.getElementById('be-u').value) || (phase === '3' ? 380 : 220);
+    var cosphi = parseFloat(document.getElementById('be-cos').value) || 0.85;
+    var eff = (parseFloat(document.getElementById('be-eff').value) || 92) / 100;
+
+    var iLoad = phase === '3'
+      ? (pKw * 1000) / (Math.sqrt(3) * u * cosphi * eff)
+      : (pKw * 1000) / (u * cosphi * eff);
+    var sKva = pKw / cosphi;
+    var qKvar = Math.sqrt(Math.max(0, sKva * sKva - pKw * pKw));
+    var hp = pKw / 0.7457;
+
+    document.getElementById('be-res').innerHTML =
+      '<strong>Dòng điện tải (I):</strong> ' + iLoad.toFixed(2) + ' A &nbsp;|&nbsp; ' +
+      '<strong>Công suất biểu kiến (S):</strong> ' + sKva.toFixed(2) + ' kVA &nbsp;|&nbsp; ' +
+      '<strong>Công suất phản kháng (Q):</strong> ' + qKvar.toFixed(2) + ' kVAr &nbsp;|&nbsp; ' +
+      '<strong>Mã lực:</strong> ' + hp.toFixed(2) + ' HP';
   };
 
-  // 1. Cable Sizing & Voltage Drop
+  window.calcAnalog = function () {
+    var sigMin = parseFloat(document.getElementById('an-smin').value) || 4;
+    var sigMax = parseFloat(document.getElementById('an-smax').value) || 20;
+    var engMin = parseFloat(document.getElementById('an-emin').value) || 0;
+    var engMax = parseFloat(document.getElementById('an-emax').value) || 100;
+    var raw = parseFloat(document.getElementById('an-val').value) || 12;
+    var out = ((raw - sigMin) / (sigMax - sigMin)) * (engMax - engMin) + engMin;
+    var pct = ((raw - sigMin) / (sigMax - sigMin)) * 100;
+    document.getElementById('an-res').innerHTML =
+      '<strong>Giá trị quy đổi:</strong> ' + out.toFixed(2) + ' (' + pct.toFixed(1) + '% thang đo)';
+  };
+
+  // 3. Cable Sizing & Voltage Drop
   window.calcCable = function () {
     var phase = document.getElementById('c-phase').value;
     var pKw = parseFloat(document.getElementById('c-power').value) || 0;
@@ -97,7 +111,7 @@
       '<strong>Sụt áp ước tính (ΔU):</strong> ' + duFinal.toFixed(2) + ' V (' + pct.toFixed(2) + '%)';
   };
 
-  // 2. Breaker & Contactor Selector
+  // 4. Breaker & Contactor Selector
   window.calcBreaker = function () {
     var phase = document.getElementById('b-phase').value;
     var pKw = parseFloat(document.getElementById('b-power').value) || 0;
@@ -112,10 +126,10 @@
     document.getElementById('b-res').innerHTML =
       '<strong>Dòng làm việc (I):</strong> ' + iLoad.toFixed(2) + ' A<br>' +
       '<strong>Aptomat đề xuất:</strong> ' + kind + ' ' + cb + ' A (' + (phase === '3' ? '3P/4P' : '1P/2P') + ')<br>' +
-      (type === 'motor' ? '<strong>Contactor (AC-3) đề xuất:</strong> ≥ ' + cont + ' A | <strong>Relay nhiệt chỉnh:</strong> ~' + iLoad.toFixed(1) + ' A' : '<strong>Phụ tải thuần trở / chiếu sáng</strong>');
+      (type === 'motor' ? '<strong>Contactor (AC-3) đề xuất:</strong> ≥ ' + cont + ' A | <strong>Rơ le nhiệt chỉnh:</strong> ~' + iLoad.toFixed(1) + ' A' : '<strong>Phụ tải thuần trở / chiếu sáng</strong>');
   };
 
-  // 3. Capacitor Bank (cos phi)
+  // 5. Capacitor Bank (cos phi)
   window.calcCapacitor = function () {
     var p = parseFloat(document.getElementById('k-power').value) || 0;
     var c1 = parseFloat(document.getElementById('k-c1').value) || 0.72;
@@ -126,20 +140,5 @@
     document.getElementById('k-res').innerHTML =
       '<strong>Dung lượng tụ bù cần thiết (Qc):</strong> ' + Math.max(0, qc).toFixed(2) + ' kVAr<br>' +
       '<strong>Gợi ý cấp tụ:</strong> Chia ' + Math.ceil(Math.max(5, qc) / 10) + ' cấp × 10 kVAr (hoặc bộ tụ 5–15 kVAr) với bộ điều khiển hệ số công suất.';
-  };
-
-  // 4. Unit Converter
-  window.calcConvert = function () {
-    var val = parseFloat(document.getElementById('u-val').value) || 0;
-    var from = document.getElementById('u-from').value;
-    var kw = from === 'kw' ? val : from === 'hp' ? val * 0.7457 : val * 0.85;
-    var hp = kw / 0.7457;
-    var kva = kw / 0.85;
-    var i3 = (kw * 1000) / (Math.sqrt(3) * 380 * 0.85);
-    document.getElementById('u-res').innerHTML =
-      '<strong>kW:</strong> ' + kw.toFixed(3) + ' kW &nbsp;|&nbsp; ' +
-      '<strong>HP (Mã lực):</strong> ' + hp.toFixed(3) + ' HP &nbsp;|&nbsp; ' +
-      '<strong>kVA (cosφ=0.85):</strong> ' + kva.toFixed(3) + ' kVA &nbsp;|&nbsp; ' +
-      '<strong>Dòng 3 pha 380V:</strong> ' + i3.toFixed(2) + ' A';
   };
 })();

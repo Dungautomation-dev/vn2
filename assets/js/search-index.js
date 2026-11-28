@@ -3,7 +3,7 @@ window.VN2_SEARCH_INDEX = [
     "title": "Dũng Automation — Kỹ Sư Điện, Tự Động Hóa & Phần Mềm CAD",
     "category": "Trang chủ",
     "url": "",
-    "keywords": "Các sản phẩm của chúng tôi T RẠM KIOSK Báo giá T RẠM TRỤ Báo giá TỦ NGĂN KÉO MCC Báo giá TỦ ĐIỆN TÀU BIỂN Báo giá TỦ TRUNG THẾ Báo giá TỦ PHÂN PHỐI MSB Báo giá TỦ ĐIỆN ĐIỀU KHIỂN Báo giá BÀN ĐIỀU KHIỂN Báo giá Nhận xét của khách hàng Tủ điện siêu chất lượng 😍 😍 😍 @Mr Cường Tàu đã gửi Feedback Đồng thanh cái chắc chắn 😋 😋😋 @Mr Huy GPT đã gửi Feedback Câu hỏi thường gặp ? Tại sao phải dùng khở"
+    "keywords": "Giới thiệu ❇️ Thiết kế , Sản xuất , Thi công ✊ ✴️ Sản xuất Tủ Bảng Điện ✴️ Sản xuất Trạm Kiosk ✴️ Sản xuất Thang Máng Cáp See More → Diễn đàn ❇️ Chăm hay không bằng 💪 quen ✴️ Giao lưu, học hỏi, chia sẻ kiến thức ✴️ Tiếp sức theo đuổi đam mê ✴️ Rèn luyện kỹ năng, nâng cao tư duy Go To The Blog → Tải xuống ngay!!! ❇️ Công cụ thiết kế chuyên nghiệp ✍️ ✴️ Dũng Lê Tools ✴️ AutoCAD Tools ✴️ Excel Tools"
   },
   {
     "title": "Dũng Lê Tools",
